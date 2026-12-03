@@ -1,3 +1,1 @@
-{ "name": "rapgof-site", "private": true, "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "dependencies": { "marked": "^15.0.0" } }
+{"name":"rapgof-site","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"gsap":"^3.15.1","marked":"^15.0.0"}}

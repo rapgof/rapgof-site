@@ -10,6 +10,7 @@ import { marked } from "marked";
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "docs");
 const YEAR = 2026;
+const V = Date.now().toString(36);
 const IG = "https://instagram.com/rapgoff";
 const TG = "https://t.me/rapgof";
 
@@ -56,13 +57,14 @@ const page = ({ title, desc, url, body, home }) => `<!doctype html><html lang="r
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://rapgof.com${url}"><meta property="og:image" content="https://rapgof.com/img/avatar.jpg"><meta name="theme-color" content="#2A2B2D">
 <link rel="icon" href="/img/avatar.jpg"><link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=${Date.now()}"></head><body><div class="glow"></div><div class="wrap">
+<link rel="stylesheet" href="/style.css?v=${V}"></head><body>
+<div class="bg" aria-hidden="true"><video class="bgv" autoplay muted loop playsinline preload="auto" poster="/bg/orbit-v.jpg" data-v="/bg/orbit-v.mp4" data-h="/bg/orbit-h.mp4"></video><div class="veil"></div><div class="grain"></div></div><div class="wrap">
 <header class="top"><a class="brand" href="/"><img src="/img/avatar.jpg" alt=""><b>rapgoff</b> · ${home ? "гайды и промпты" : "← все выпуски"}</a></header>
 ${body}
 <footer class="foot">
  <div class="links"><a class="btn" href="${IG}" target="_blank" rel="noopener">${IGICON} rapgoff</a><a class="btn lime" href="${TG}" target="_blank" rel="noopener">${TGICON} Написать мне</a></div>
  <small>© ${YEAR} rapgoff · Все права защищены</small>
-</footer></div><script src="/app.js?v=${Date.now()}" defer></script></body></html>`;
+</footer></div><script src="/js/gsap.min.js" defer></script><script src="/js/ScrollTrigger.min.js" defer></script><script src="/app.js?v=${V}" defer></script></body></html>`;
 
 const meta = (it) => [it.tool, ...it.tags].filter(Boolean).map((t) => `<span class="pill">${esc(t)}</span>`).join("");
 const typePill = (it) => `<span class="pill${it.type !== "guide" ? " type-" + it.type : ""}">${TYPE[it.type]}</span>`;
@@ -72,7 +74,8 @@ const watch = (it) => (it.source === "carousel" ? "Смотреть карусе
 // cover of the reel/carousel the issue came from; tap opens it in Instagram
 function coverBlock(it, size) {
   if (!it.cover) return "";
-  const img = `<img src="${coverUrl(it)}" alt="Обложка: ${esc(it.title)}" loading="lazy">`;
+  const vt = size === "big" ? ` style="view-transition-name:cv-${it.n}"` : "";
+  const img = `<img src="${coverUrl(it)}" alt="Обложка: ${esc(it.title)}" loading="${size === "big" ? "eager" : "lazy"}"${vt}>`;
   const tag = it.reel ? `<span class="play">${it.source === "carousel" ? "▦" : "▶"} ${watch(it)}</span>` : "";
   return it.reel ? `<a class="cover ${size}" href="${esc(it.reel)}" target="_blank" rel="noopener">${img}${tag}</a>` : `<div class="cover ${size}">${img}</div>`;
 }
@@ -120,17 +123,17 @@ fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify(items.map((it) =>
 const guides = items.filter((x) => x.type === "guide").length;
 const prompts = items.filter((x) => x.type === "prompt").length;
 const latest = items[0];
-const row = (it) => `<a class="item" href="${url(it)}" data-slug="${esc(it.slug)}" data-type="${it.type}">${it.cover ? `<img class="thumb" src="${coverUrl(it)}" alt="" loading="lazy">` : `<span class="thumb none">${pad(it.n)}</span>`}<span><span class="n">${pad(it.n)}</span><b>${esc(it.title)}</b><small>${typePill(it)}${esc([it.tool, ...it.tags].filter(Boolean).join(" · "))}</small></span><span class="ar">→</span></a>`;
+const row = (it) => `<a class="item" href="${url(it)}" data-slug="${esc(it.slug)}" data-type="${it.type}">${it.cover ? `<img class="thumb" src="${coverUrl(it)}" alt="" loading="lazy" style="view-transition-name:cv-${it.n}">` : `<span class="thumb none">${pad(it.n)}</span>`}<span><span class="n">${pad(it.n)}</span><b>${esc(it.title)}</b><small>${typePill(it)}${esc([it.tool, ...it.tags].filter(Boolean).join(" · "))}</small></span><span class="ar">→</span></a>`;
 const home = `
 <div class="tabs" role="group" aria-label="Тип"><button class="tab" data-type="all" aria-pressed="true">Все <span class="cnt">${items.length}</span></button>${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<button class="tab" data-type="${t}" aria-pressed="false">${TABS[t]}</button>`).join("")}</div>
 <section class="hero">
- <img class="masc" src="/img/point.png" alt="">
+ <button class="buddy" type="button" aria-label="Пушистик"><span class="hop"><img class="masc" src="/img/point.png" alt="" data-poses="point,wave,listen,jump"></span></button>
  <p class="label">промпты · гайды · воркфлоу · обзоры</p>
  <h1>Всё из рилсов — <span class="hl">по шагам</span></h1>
  <p class="lead">В рилсе коротко, здесь полностью: промпты целиком, шаги, ссылки и цены. Бесплатно, без регистрации.</p>
 </section>
 <label class="glass search"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="#9a9a93" stroke-width="2.6"/><path d="M15 15l6 6" stroke="#9a9a93" stroke-width="2.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Поиск: видео, Claude, озвучка…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по гайдам и промптам"><button id="clear" class="clear" type="button" aria-label="Очистить" hidden>×</button></label>
-<div class="glass spec">${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<div class="r"><span>${TABS[t]}</span><b>${items.filter((x) => x.type === t).length}</b></div>`).join("")}<div class="r"><span>Доступ</span><b>БЕСПЛАТНО</b></div></div>
+<div class="glass spec">${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<div class="r"><span>${TABS[t]}</span><b data-count="${items.filter((x) => x.type === t).length}">${items.filter((x) => x.type === t).length}</b></div>`).join("")}<div class="r"><span>Доступ</span><b>БЕСПЛАТНО</b></div></div>
 ${latest ? `<section class="feat" id="feat"><p class="label">свежий · выпуск ${pad(latest.n)} · ${TYPE[latest.type]}</p><h2>${esc(latest.title)}</h2>
  <div class="glass card${latest.cover ? " with-cover" : ""}">${coverBlock(latest, "mid")}<div class="txt">${latest.desc ? `<p>${esc(latest.desc)}</p>` : ""}<div class="pills">${meta(latest)}</div><div class="btns"><a class="btn lime" href="${url(latest)}">Открыть ${TYPE[latest.type]} →</a>${latest.reel ? `<a class="btn" href="${esc(latest.reel)}" target="_blank" rel="noopener">${watch(latest)}</a>` : ""}</div></div></div></section>` : `<div id="feat"></div>`}
 <section class="glass list"><div class="head"><p class="label" id="list-head">Все выпуски</p></div>
