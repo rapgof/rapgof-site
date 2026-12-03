@@ -7,6 +7,8 @@ desc: Готовый промпт для Claude Code: анимация карт�
 tool: Claude Code
 tags: видео, карты, hyperframes
 date: 2026-11-28
+source: reel
+cover: vox-map.jpg
 ---
 
 Нужен Claude Pro или Max и бесплатный плагин HyperFrames. Подробно по шагам — в [гайде](/g/vox-map/).

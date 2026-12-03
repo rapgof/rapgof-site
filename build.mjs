@@ -1,6 +1,7 @@
 // rapgof.com builder: content/*.md (frontmatter + markdown) → docs/ (GitHub Pages).
-// Frontmatter keys: n, type (guide|prompt), slug, title, desc, tool, tags (comma list), date (YYYY-MM-DD),
-// reel (Instagram URL), pdf (file in content/files/), draft (true = not built).
+// Frontmatter keys: n, type (guide|prompt|workflow|review), slug, title, desc, tool, tags (comma list), date (YYYY-MM-DD),
+// reel (Instagram URL of the reel/carousel), source (reel|carousel), cover (its cover image in content/files/),
+// pdf (file in content/files/), draft (true = not built).
 // Code blocks become copy boxes; ```prompt blocks are highlighted lime.
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +16,8 @@ const TG = "https://t.me/rapgof";
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = (n) => String(n).padStart(2, "0");
 const ruDate = (d) => (d ? d.split("-").reverse().join(".") : "");
-const TYPE = { guide: "гайд", prompt: "промпт" };
+const TYPE = { guide: "гайд", prompt: "промпт", workflow: "воркфлоу", review: "обзор" };
+const TABS = { guide: "Гайды", prompt: "Промпты", workflow: "Воркфлоу", review: "Обзоры" };
 
 function parse(file) {
   const raw = fs.readFileSync(file, "utf8");
@@ -29,7 +31,8 @@ function parse(file) {
   fm.n = Number(fm.n);
   fm.tags = fm.tags ? fm.tags.split(",").map((s) => s.trim()).filter(Boolean) : [];
   fm.draft = fm.draft === "true";
-  fm.type = fm.type === "prompt" ? "prompt" : "guide";
+  fm.type = TYPE[fm.type] ? fm.type : "guide";
+  fm.source = fm.source === "carousel" ? "carousel" : "reel";
   fm.body = m[2];
   return fm;
 }
@@ -62,8 +65,17 @@ ${body}
 </footer></div><script src="/app.js?v=${Date.now()}" defer></script></body></html>`;
 
 const meta = (it) => [it.tool, ...it.tags].filter(Boolean).map((t) => `<span class="pill">${esc(t)}</span>`).join("");
-const typePill = (it) => `<span class="pill${it.type === "prompt" ? " type-prompt" : ""}">${TYPE[it.type]}</span>`;
+const typePill = (it) => `<span class="pill${it.type !== "guide" ? " type-" + it.type : ""}">${TYPE[it.type]}</span>`;
 const url = (it) => `/g/${it.slug}/`;
+const coverUrl = (it) => (it.cover ? `${url(it)}cover${path.extname(it.cover)}` : "");
+const watch = (it) => (it.source === "carousel" ? "Смотреть карусель" : "Смотреть рилс");
+// cover of the reel/carousel the issue came from; tap opens it in Instagram
+function coverBlock(it, size) {
+  if (!it.cover) return "";
+  const img = `<img src="${coverUrl(it)}" alt="Обложка: ${esc(it.title)}" loading="lazy">`;
+  const tag = it.reel ? `<span class="play">${it.source === "carousel" ? "▦" : "▶"} ${watch(it)}</span>` : "";
+  return it.reel ? `<a class="cover ${size}" href="${esc(it.reel)}" target="_blank" rel="noopener">${img}${tag}</a>` : `<div class="cover ${size}">${img}</div>`;
+}
 const plain = (md) => md.replace(/```[\s\S]*?```/g, (c) => c.replace(/```\w*/g, "")).replace(/[#>*_`|\[\]()-]/g, " ").replace(/\s+/g, " ").trim();
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -83,9 +95,11 @@ for (const it of items) {
     fs.copyFileSync(path.join(ROOT, "content/files", it.pdf), path.join(dir, it.pdf));
     pdfBtn = `<a class="btn lime" href="${url(it)}${esc(it.pdf)}" download>Скачать PDF</a>`;
   }
-  const reelBtn = it.reel ? `<a class="btn" href="${esc(it.reel)}" target="_blank" rel="noopener">Смотреть рилс</a>` : "";
+  if (it.cover) fs.copyFileSync(path.join(ROOT, "content/files", it.cover), path.join(dir, "cover" + path.extname(it.cover)));
+  const reelBtn = it.reel ? `<a class="btn" href="${esc(it.reel)}" target="_blank" rel="noopener">${watch(it)}</a>` : "";
   const body = `<article style="display:grid;gap:26px">
  <div class="ahead">
+  ${coverBlock(it, "big")}
   <p class="label">выпуск ${pad(it.n)} · ${TYPE[it.type]}${it.date ? " · " + ruDate(it.date) : ""}</p>
   <h1 style="font-size:clamp(34px,7vw,58px)">${esc(it.title)}</h1>
   ${it.desc ? `<p class="lead">${esc(it.desc)}</p>` : ""}
@@ -106,19 +120,19 @@ fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify(items.map((it) =>
 const guides = items.filter((x) => x.type === "guide").length;
 const prompts = items.filter((x) => x.type === "prompt").length;
 const latest = items[0];
-const row = (it) => `<a class="item" href="${url(it)}" data-slug="${esc(it.slug)}" data-type="${it.type}"><span class="n">${pad(it.n)}</span><span><b>${esc(it.title)}</b><small>${typePill(it)}${esc([it.tool, ...it.tags].filter(Boolean).join(" · "))}</small></span><span class="ar">→</span></a>`;
+const row = (it) => `<a class="item" href="${url(it)}" data-slug="${esc(it.slug)}" data-type="${it.type}">${it.cover ? `<img class="thumb" src="${coverUrl(it)}" alt="" loading="lazy">` : `<span class="thumb none">${pad(it.n)}</span>`}<span><span class="n">${pad(it.n)}</span><b>${esc(it.title)}</b><small>${typePill(it)}${esc([it.tool, ...it.tags].filter(Boolean).join(" · "))}</small></span><span class="ar">→</span></a>`;
 const home = `
-<div class="tabs" role="group" aria-label="Тип"><button class="tab" data-type="all" aria-pressed="true">Все <span class="cnt">${items.length}</span></button><button class="tab" data-type="guide" aria-pressed="false">Гайды</button><button class="tab" data-type="prompt" aria-pressed="false">Промпты</button></div>
+<div class="tabs" role="group" aria-label="Тип"><button class="tab" data-type="all" aria-pressed="true">Все <span class="cnt">${items.length}</span></button>${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<button class="tab" data-type="${t}" aria-pressed="false">${TABS[t]}</button>`).join("")}</div>
 <section class="hero">
  <img class="masc" src="/img/point.png" alt="">
- <p class="label">библиотека из рилсов</p>
- <h1>Повтори за <span class="hl">минуту</span></h1>
- <p class="lead">Всё, что я показываю в рилсах: шаги, промпты и ссылки. Без регистрации.</p>
+ <p class="label">промпты · гайды · воркфлоу · обзоры</p>
+ <h1>Всё из рилсов — <span class="hl">по шагам</span></h1>
+ <p class="lead">В рилсе коротко, здесь полностью: промпты целиком, шаги, ссылки и цены. Бесплатно, без регистрации.</p>
 </section>
 <label class="glass search"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="#9a9a93" stroke-width="2.6"/><path d="M15 15l6 6" stroke="#9a9a93" stroke-width="2.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Поиск: видео, Claude, озвучка…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по гайдам и промптам"><button id="clear" class="clear" type="button" aria-label="Очистить" hidden>×</button></label>
-<div class="glass spec"><div class="r"><span>Гайдов</span><b>${guides}</b></div><div class="r"><span>Промптов</span><b>${prompts}</b></div><div class="r"><span>Доступ</span><b>БЕСПЛАТНО</b></div></div>
+<div class="glass spec">${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<div class="r"><span>${TABS[t]}</span><b>${items.filter((x) => x.type === t).length}</b></div>`).join("")}<div class="r"><span>Доступ</span><b>БЕСПЛАТНО</b></div></div>
 ${latest ? `<section class="feat" id="feat"><p class="label">свежий · выпуск ${pad(latest.n)} · ${TYPE[latest.type]}</p><h2>${esc(latest.title)}</h2>
- <div class="glass card">${latest.desc ? `<p>${esc(latest.desc)}</p>` : ""}<div class="pills">${meta(latest)}</div><div class="btns"><a class="btn lime" href="${url(latest)}">Открыть ${TYPE[latest.type]} →</a>${latest.reel ? `<a class="btn" href="${esc(latest.reel)}" target="_blank" rel="noopener">Смотреть рилс</a>` : ""}</div></div></section>` : `<div id="feat"></div>`}
+ <div class="glass card${latest.cover ? " with-cover" : ""}">${coverBlock(latest, "mid")}<div class="txt">${latest.desc ? `<p>${esc(latest.desc)}</p>` : ""}<div class="pills">${meta(latest)}</div><div class="btns"><a class="btn lime" href="${url(latest)}">Открыть ${TYPE[latest.type]} →</a>${latest.reel ? `<a class="btn" href="${esc(latest.reel)}" target="_blank" rel="noopener">${watch(latest)}</a>` : ""}</div></div></div></section>` : `<div id="feat"></div>`}
 <section class="glass list"><div class="head"><p class="label" id="list-head">Все выпуски</p></div>
  <div id="items">${items.map(row).join("")}</div>
  <div class="empty" id="empty"><img class="masc" src="/img/jump.png" alt=""><div><b>Ничего не нашлось</b><div class="muted" style="font-size:14px">Попробуй другое слово или <a href="${TG}" style="color:var(--lime)">напиши мне</a></div></div></div>
