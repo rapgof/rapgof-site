@@ -57,11 +57,11 @@ const page = ({ title, desc, url, body, home }) => `<!doctype html><html lang="r
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://rapgof.com${url}"><meta property="og:image" content="https://rapgof.com/img/avatar.jpg"><meta name="theme-color" content="#2A2B2D">
 <link rel="icon" href="/img/avatar.jpg"><link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=${Date.now()}"></head><body><div class="glow"></div><div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/img/avatar.jpg" alt=""><b>rapgof</b> · ${home ? "гайды и промпты" : "← все выпуски"}</a></header>
+<header class="top"><a class="brand" href="/"><img src="/img/avatar.jpg" alt=""><b>rapgoff</b> · ${home ? "гайды и промпты" : "← все выпуски"}</a></header>
 ${body}
 <footer class="foot">
- <div class="links"><a class="btn" href="${IG}" target="_blank" rel="noopener">${IGICON} @rapgoff</a><a class="btn lime" href="${TG}" target="_blank" rel="noopener">${TGICON} Написать мне</a></div>
- <small>© ${YEAR} rapgof · Все права защищены</small>
+ <div class="links"><a class="btn" href="${IG}" target="_blank" rel="noopener">${IGICON} rapgoff</a><a class="btn lime" href="${TG}" target="_blank" rel="noopener">${TGICON} Написать мне</a></div>
+ <small>© ${YEAR} rapgoff · Все права защищены</small>
 </footer></div><script src="/app.js?v=${Date.now()}" defer></script></body></html>`;
 
 const meta = (it) => [it.tool, ...it.tags].filter(Boolean).map((t) => `<span class="pill">${esc(t)}</span>`).join("");
