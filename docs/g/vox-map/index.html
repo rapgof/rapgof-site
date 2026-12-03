@@ -1,0 +1,117 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карта как у Vox — одним промптом в Claude — rapgof</title><meta name="description" content="Вертикальная анимация карты как в роликах Vox: бумажная карта, линия рисуется чернилами, страны загораются по очереди. Настоящие границы и реки, без After Effects и кредитов на генерацию.">
+<meta property="og:title" content="Карта как у Vox — одним промптом в Claude — rapgof"><meta property="og:description" content="Вертикальная анимация карты как в роликах Vox: бумажная карта, линия рисуется чернилами, страны загораются по очереди. Настоящие границы и реки, без After Effects и кредитов на генерацию."><meta property="og:url" content="https://rapgof.com/g/vox-map/"><meta property="og:image" content="https://rapgof.com/img/avatar.jpg"><meta name="theme-color" content="#2A2B2D">
+<link rel="icon" href="/img/avatar.jpg"><link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=1796338015496"></head><body><div class="glow"></div><div class="wrap">
+<header class="top"><a class="brand" href="/"><img src="/img/avatar.jpg" alt=""><b>rapgof</b> · ← все выпуски</a></header>
+<article style="display:grid;gap:26px">
+ <div class="ahead">
+  <p class="label">выпуск 01 · гайд · 28.11.2026</p>
+  <h1 style="font-size:clamp(34px,7vw,58px)">Карта как у Vox — одним промптом в Claude</h1>
+  <p class="lead">Вертикальная анимация карты как в роликах Vox: бумажная карта, линия рисуется чернилами, страны загораются по очереди. Настоящие границы и реки, без After Effects и кредитов на генерацию.</p>
+  <div class="pills"><span class="pill">Claude Code</span><span class="pill">видео</span><span class="pill">анимация</span><span class="pill">карты</span><span class="pill">hyperframes</span></div>
+  
+ </div>
+ <div class="body"><p>Пример из этого гайда: Дунай, 10 стран, 16 секунд. Claude сделал его за один вечер, рендер занял около минуты.</p>
+<h2>Что нужно</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude Pro или Max</strong></td>
+<td>нужен Claude Code: он пишет код анимации и запускает рендер на твоём компьютере</td>
+</tr>
+<tr>
+<td><strong>HyperFrames</strong></td>
+<td>бесплатный open-source движок, который превращает HTML в видео. Установка в Claude Code: <code>claude plugin marketplace add heygen-com/hyperframes</code>, затем <code>claude plugin install hyperframes@hyperframes</code></td>
+</tr>
+<tr>
+<td><strong>Node.js 22+ и FFmpeg</strong></td>
+<td>если их нет, Claude поставит сам, но сначала спросит</td>
+</tr>
+<tr>
+<td><strong>10 минут</strong></td>
+<td>плюс время на правки</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Шаг 1. Придумай историю для карты</h2>
+<p>Одна мысль, от 3 до 10 точек. Больше 10 уже превращается в список, а не в карту.</p>
+<p>Идеи, которые хорошо смотрятся:</p>
+<ul>
+<li>река или трасса через несколько стран (Дунай, Нил, Транссиб);</li>
+<li>путь компании или человека: где родился, куда переезжал;</li>
+<li>«страны, где запрещён X», «где дешевле всего Y»;</li>
+<li>маршрут твоего путешествия.</li>
+</ul>
+<p>Факт для финала проверь сам. Карта выглядит убедительно, поэтому ошибка в ней тоже выглядит убедительно.</p>
+<h2>Шаг 2. Открой Claude Code в пустой папке и вставь промпт</h2>
+<p>Замени всё, что в квадратных скобках.</p>
+<div class="code prompt"><div class="bar"><span class="label">промпт</span><button class="btn sm lime" data-copy>Скопировать</button></div><pre>Используя /hyperframes, сделай анимацию карты в стиле Vox: 1080×1920, 30 fps, около 16 секунд.
+
+Данные только настоящие, ничего не рисуй от руки:
+— границы стран: Natural Earth через world-atlas, countries-50m;
+— реки: Natural Earth ne_50m_rivers_lake_centerlines;
+— города: Natural Earth ne_50m_populated_places.
+Скачай данные, спроецируй в Mercator и запеки геометрию прямо в композицию, чтобы рендер каждый раз был одинаковым.
+
+История: [Дунай течёт через 10 стран: Германия, Австрия, Словакия, Венгрия, Хорватия, Сербия, Румыния, Болгария, Молдова, Украина].
+Перед сборкой выведи мне порядок точек и координаты каждой, я проверю.
+
+Вид:
+— бумажная карта: фон [#E7E6E2] с лёгким зерном, страны серые, тонкие чернильные границы;
+— линия маршрута: толстые чернила [#171717], рисуется по ходу маршрута;
+— когда линия доходит до страны, страна вспыхивает [#C6FF34], прошлые становятся бледнее;
+— на точке появляется кружок с номером, вверху меняется карточка-вырезка «01 ГЕРМАНИЯ»;
+— заголовок из букв-вырезок, как в газете: «[ДУНАЙ]», под ним моноширинная строка «[10 стран · 1 река · 2 850 км]».
+
+Камера: общий план, один плавный наезд на маршрут, в финале небольшой наезд на [Белград] с пином и подписью.
+Финальная фраза: «[Ни одна река мира не течёт через столько стран]», держи её на экране не меньше 2,5 секунды.
+
+Правила:
+— каждой стране минимум 0,55 секунды на экране, даже если точки стоят рядом;
+— весь текст в безопасной зоне рилса: сверху от 220 px, снизу до 1480 px, ниже середины кадра не правее 905 px;
+— мелкая подпись внизу «Границы и реки: Natural Earth»;
+— без свечений и частиц;
+— сначала покажи превью, рендер только после моего «ок».</pre></div><h2>Шаг 3. Проверь координаты</h2>
+<p>Claude скачает данные Natural Earth и выведет список точек. Сверь их с картой: если точка стоит не на том берегу реки или города нет в базе, скажи об этом сразу. Переделывать потом дольше.</p>
+<blockquote>
+<p>Natural Earth — открытые картографические данные (public domain), их можно использовать в коммерческих роликах.</p>
+</blockquote>
+<h2>Шаг 4. Открой превью и правь по одной вещи за раз</h2>
+<p>Claude откроет превью в браузере. Промотай до конца и прочитай кадр как незнакомый человек: все ли подписи читаются и не наезжают ли они на линию или друг на друга.</p>
+<p>Правки, которые работают:</p>
+<ul>
+<li>«Наезд в начале медленнее»;</li>
+<li>«Подписи крупнее»;</li>
+<li>«Покрась пройденные страны бледнее, а текущую ярче»;</li>
+<li>«Точки 9 и 10 слиплись — разведи их выносками».</li>
+</ul>
+<h2>Шаг 5. Рендер</h2>
+<p>Скажи: «Рендерь». На выходе получится mp4 1080×1920, готовый для Reels.</p>
+<h2>Шаг 6 (по желанию). Голос</h2>
+<p>Запиши озвучку на 15–30 секунд, хоть на диктофон телефона, и попроси Claude: «Подгони анимацию под этот голос: страна загорается в момент, когда я её называю». Если у тебя подключён ElevenLabs, Claude сам озвучит текст.</p>
+<hr>
+<h2>Ошибки, которые съедают время</h2>
+<ul>
+<li><strong>Слишком много точек.</strong> Больше 10 уже не карта, а список.</li>
+<li><strong>Соседние страны сменяются слишком быстро.</strong> Отсюда правило про 0,55 секунды.</li>
+<li><strong>Огромные страны, залитые ярким, сливаются в пятно.</strong> Ярко подсвечивай только текущую.</li>
+<li><strong>Подписи у правого края.</strong> В Reels их закрывают кнопки.</li>
+</ul>
+<hr>
+<h2>Откуда идея</h2>
+<p>Формат подсмотрен у <a href="https://guipaulino.app/vox/" target="_blank" rel="noopener">Gui Paulino</a>, <a href="https://crossroadmedia.ca/map-animation/" target="_blank" rel="noopener">Crossroad Media</a> и <a href="https://ruben.substack.com/p/make-a-vox-style-map-video-with-claude" target="_blank" rel="noopener">Ruben Hassid</a>. Оригинальная идея принадлежит @treyscalez. Промпт выше мой: я собрал его заново и проверил на примере с Дунаем. «Vox-style» описывает только стиль, с Vox Media я не связан.</p>
+</div>
+ <div class="end glass" style="padding:16px 18px"><img class="masc" src="/img/listen.png" alt=""><div><b>Получилось? Отметь меня в сторис</b><div class="muted" style="font-size:14px">Новые выпуски каждую неделю в <a href="https://instagram.com/rapgoff" target="_blank" rel="noopener" style="color:var(--lime)">@rapgoff</a></div></div></div>
+ <a class="back" href="/">← все выпуски</a>
+</article>
+<footer class="foot">
+ <div class="links"><a class="btn" href="https://instagram.com/rapgoff" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> @rapgoff</a><a class="btn lime" href="https://t.me/rapgof" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM8.6 13.9l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.3-1.8-4.6z"/></svg> Написать мне</a></div>
+ <small>© 2026 rapgof · Все права защищены</small>
+</footer></div><script src="/app.js?v=1796338015496" defer></script></body></html>

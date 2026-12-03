@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "rapgof-site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "4321", "-d", "/Users/konstantinilin/Projects/rapgof-site/docs"], "port": 4321 } ] }
