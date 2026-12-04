@@ -1,8 +1,8 @@
-// rapgof.com builder: content/*.md (frontmatter + markdown) → docs/ (GitHub Pages).
-// Frontmatter keys: n, type (guide|prompt|workflow|review), slug, title, desc, tool, tags (comma list), date (YYYY-MM-DD),
-// reel (Instagram URL of the reel/carousel), source (reel|carousel), cover (its cover image in content/files/),
-// pdf (file in content/files/), draft (true = not built).
-// Code blocks become copy boxes; ```prompt blocks are highlighted lime.
+// rapgof.com builder: content/*.md (frontmatter + markdown) → docs/ (GitHub Pages). Design: «Индекс» (variant B).
+// Frontmatter keys: n, type (guide|prompt|tut|skill|workflow|review), slug, title, desc, tool, tags (comma list),
+// date (YYYY-MM-DD), reel (Instagram URL of the reel/carousel), source (reel|carousel),
+// cover (its cover image in content/files/), pdf (file in content/files/), draft (true = not built).
+// Code blocks become copy boxes; ```prompt blocks are highlighted lime, [brackets] inside them are marked.
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
@@ -11,14 +11,15 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "docs");
 const YEAR = 2026;
 const V = Date.now().toString(36);
-const IG = "https://instagram.com/rapgoff";
+const IG = "https://www.instagram.com/rapgoff/";
 const TG = "https://t.me/rapgof";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = (n) => String(n).padStart(2, "0");
 const ruDate = (d) => (d ? d.split("-").reverse().join(".") : "");
-const TYPE = { guide: "гайд", prompt: "промпт", workflow: "воркфлоу", review: "обзор" };
-const TABS = { guide: "Гайды", prompt: "Промпты", workflow: "Воркфлоу", review: "Обзоры" };
+const TYPE = { guide: "Гайд", prompt: "Промпт", tut: "Туториал", skill: "Скилл", workflow: "Воркфлоу", review: "Обзор" };
+const TABS = { guide: "Гайды", prompt: "Промпты", tut: "Туториалы", workflow: "Воркфлоу", review: "Обзоры", skill: "Claude Skills" };
+const ALWAYS = ["skill"]; // tabs shown even while empty
 
 function parse(file) {
   const raw = fs.readFileSync(file, "utf8");
@@ -35,51 +36,79 @@ function parse(file) {
   fm.type = TYPE[fm.type] ? fm.type : "guide";
   fm.source = fm.source === "carousel" ? "carousel" : "reel";
   fm.body = m[2];
+  fm.toc = [...m[2].matchAll(/^##\s+(.+)$/gm)].map((h) => h[1].replace(/^Шаг\s+\d+[^.]*\.\s*/, "").trim()).filter((h) => !/^Что нужно/i.test(h));
   return fm;
 }
+
+const ICO = {
+  ar: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  ne: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  cp: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  se: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
+};
 
 // markdown: code → copy box
 const renderer = new marked.Renderer();
 renderer.code = ({ text, lang }) => {
   const isPrompt = (lang || "").startsWith("prompt");
-  return `<div class="code${isPrompt ? " prompt" : ""}"><div class="bar"><span class="label">${isPrompt ? "промпт" : esc(lang || "код")}</span><button class="btn sm${isPrompt ? " lime" : ""}" data-copy>Скопировать</button></div><pre>${esc(text)}</pre></div>`;
+  const body = isPrompt ? esc(text).replace(/\[([^\]\n]+)\]/g, "<mark>[$1]</mark>") : esc(text);
+  return `<div class="code${isPrompt ? " prompt" : ""}"><div class="bar"><span class="label">${isPrompt ? `промпт · ${text.split(/\s+/).length} слов` : esc(lang || "код")}</span><button class="btn btn-s" type="button" data-copy>${ICO.cp}<span>Скопировать</span></button></div><pre>${body}</pre></div>`;
 };
 renderer.link = ({ href, text }) => `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
 marked.use({ renderer, gfm: true });
 
-const items = fs.readdirSync(path.join(ROOT, "content")).filter((f) => f.endsWith(".md")).map((f) => parse(path.join(ROOT, "content", f))).filter((x) => !x.draft).sort((a, b) => b.n - a.n);
+const items = fs.readdirSync(path.join(ROOT, "content")).filter((f) => f.endsWith(".md")).map((f) => parse(path.join(ROOT, "content", f))).filter((x) => !x.draft).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.n - a.n);
 
-const IGICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
-const TGICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM8.6 13.9l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.3-1.8-4.6z"/></svg>`;
-
-const page = ({ title, desc, url, body, home }) => `<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://rapgof.com${url}"><meta property="og:image" content="https://rapgof.com/img/avatar.jpg"><meta name="theme-color" content="#2A2B2D">
-<link rel="icon" href="/img/avatar.jpg"><link rel="preload" href="/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=${V}"></head><body>
-<div class="bg" aria-hidden="true"><video class="bgv" autoplay muted loop playsinline preload="auto" poster="/bg/orbit-v.jpg" data-v="/bg/orbit-v.mp4" data-h="/bg/orbit-h.mp4"></video><div class="veil"></div><div class="grain"></div></div><div class="wrap">
-<header class="top"><a class="brand" href="/"><img src="/img/avatar.jpg" alt=""><b>rapgoff</b> · ${home ? "гайды и промпты" : "← все выпуски"}</a></header>
-${body}
-<footer class="foot">
- <div class="links"><a class="btn" href="${IG}" target="_blank" rel="noopener">${IGICON} rapgoff</a><a class="btn lime" href="${TG}" target="_blank" rel="noopener">${TGICON} Написать мне</a></div>
- <small>© ${YEAR} rapgoff · Все права защищены</small>
-</footer></div><script src="/js/gsap.min.js" defer></script><script src="/js/ScrollTrigger.min.js" defer></script><script src="/app.js?v=${V}" defer></script></body></html>`;
-
-const meta = (it) => [it.tool, ...it.tags].filter(Boolean).map((t) => `<span class="pill">${esc(t)}</span>`).join("");
-const typePill = (it) => `<span class="pill${it.type !== "guide" ? " type-" + it.type : ""}">${TYPE[it.type]}</span>`;
 const url = (it) => `/g/${it.slug}/`;
 const coverUrl = (it) => (it.cover ? `${url(it)}cover${path.extname(it.cover)}` : "");
 const watch = (it) => (it.source === "carousel" ? "Смотреть карусель" : "Смотреть рилс");
-// cover of the reel/carousel the issue came from; tap opens it in Instagram
-function coverBlock(it, size) {
-  if (!it.cover) return "";
-  const vt = size === "big" ? ` style="view-transition-name:cv-${it.n}"` : "";
-  const img = `<img src="${coverUrl(it)}" alt="Обложка: ${esc(it.title)}" loading="${size === "big" ? "eager" : "lazy"}"${vt}>`;
-  const tag = it.reel ? `<span class="play">${it.source === "carousel" ? "▦" : "▶"} ${watch(it)}</span>` : "";
-  return it.reel ? `<a class="cover ${size}" href="${esc(it.reel)}" target="_blank" rel="noopener">${img}${tag}</a>` : `<div class="cover ${size}">${img}</div>`;
+const chip = (it) => `<span class="chip chip-${it.type}">${TYPE[it.type]}</span>`;
+const allTags = (it) => [...new Set([it.tool, ...it.tags].filter(Boolean))];
+const hash = (t) => "#" + t.replace(/\s+/g, "");
+// generated cover for issues without a reel cover
+function cover(it, eager) {
+  if (it.cover) return `<span class="cov"><img src="${coverUrl(it)}" alt="Обложка: ${esc(it.title)}"${eager ? "" : ' loading="lazy"'} decoding="async"></span>`;
+  const glyph = it.type === "prompt" ? "&gt;_" : it.type === "skill" ? "/" : "▶";
+  return `<span class="cov"><span class="pc"><span class="pc-top"><span>@RAPGOFF</span><span>${TYPE[it.type].toUpperCase()} · ${YEAR}</span></span><span class="pc-glyph" aria-hidden="true">${glyph}</span><span class="pc-t">${esc(it.title)}</span><span class="pc-b">${esc(allTags(it).slice(0, 3).join(" · "))}</span></span></span>`;
 }
-const plain = (md) => md.replace(/```[\s\S]*?```/g, (c) => c.replace(/```\w*/g, "")).replace(/[#>*_`|\[\]()-]/g, " ").replace(/\s+/g, " ").trim();
+const updated = items.map((x) => x.date).filter(Boolean).sort().pop();
+
+const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://rapgof.com${u}"><meta property="og:image" content="https://rapgof.com${og || "/img/avatar.jpg"}">
+<meta name="theme-color" content="#19191b">
+<link rel="icon" href="/img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Onest:wght@800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=${V}">
+</head>
+<body class="${cls}">
+<a class="skip" href="#main">К содержанию</a>
+<div class="bg" aria-hidden="true"><video id="bgv" muted loop playsinline autoplay preload="metadata"></video></div>
+<header class="top"><div class="wrap top-in">
+ <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="30" height="30">rapgoff<em>/ библиотека</em></a>
+ <p class="top-c lab"><i></i>Обновлено ${ruDate(updated)}</p>
+ <nav class="top-r" aria-label="Соцсети"><a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a><a href="${TG}" target="_blank" rel="noopener"><span>Telegram</span>${ICO.ne}</a></nav>
+</div></header>
+<main id="main">${body}</main>
+<footer class="foot"><div class="wrap foot-in">
+ <p class="big" aria-hidden="true">rapgoff</p>
+ <p class="lab">© ${YEAR} rapgoff</p>
+ <a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a>
+ <a href="${TG}" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+</div></footer>
+<div class="toast" role="status"></div>
+<script src="/app.js?v=${V}" defer></script>
+</body>
+</html>`;
+
+const row = (it) => `<a class="row" href="${url(it)}" data-slug="${esc(it.slug)}" data-type="${it.type}" data-tags="${esc(allTags(it).join("|"))}"><span class="no">${pad(it.n)}</span><span class="th">${cover(it)}</span><span class="ti">${esc(it.title)}</span><span class="ty" data-d="${ruDate(it.date)}">${chip(it)}</span><span class="to">${esc(allTags(it).slice(0, 3).join(", "))}</span><span class="da">${ruDate(it.date)}</span><span class="go">${ICO.ar}</span></a>`;
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -93,54 +122,69 @@ fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 for (const it of items) {
   const dir = path.join(OUT, "g", it.slug);
   fs.mkdirSync(dir, { recursive: true });
-  let pdfBtn = "";
-  if (it.pdf) {
-    fs.copyFileSync(path.join(ROOT, "content/files", it.pdf), path.join(dir, it.pdf));
-    pdfBtn = `<a class="btn lime" href="${url(it)}${esc(it.pdf)}" download>Скачать PDF</a>`;
-  }
+  if (it.pdf) fs.copyFileSync(path.join(ROOT, "content/files", it.pdf), path.join(dir, it.pdf));
   if (it.cover) fs.copyFileSync(path.join(ROOT, "content/files", it.cover), path.join(dir, "cover" + path.extname(it.cover)));
-  const reelBtn = it.reel ? `<a class="btn" href="${esc(it.reel)}" target="_blank" rel="noopener">${watch(it)}</a>` : "";
-  const body = `<article style="display:grid;gap:26px">
- <div class="ahead">
-  ${coverBlock(it, "big")}
-  <p class="label">выпуск ${pad(it.n)} · ${TYPE[it.type]}${it.date ? " · " + ruDate(it.date) : ""}</p>
-  <h1 style="font-size:clamp(34px,7vw,58px)">${esc(it.title)}</h1>
-  ${it.desc ? `<p class="lead">${esc(it.desc)}</p>` : ""}
-  <div class="pills">${meta(it)}</div>
-  ${pdfBtn || reelBtn ? `<div class="btns">${pdfBtn}${reelBtn}</div>` : ""}
- </div>
- <div class="body">${marked.parse(it.body)}</div>
- <div class="end glass" style="padding:16px 18px"><img class="masc" src="/img/listen.png" alt=""><div><b>Получилось? Отметь меня в сторис</b><div class="muted" style="font-size:14px">Новые выпуски каждую неделю в <a href="${IG}" target="_blank" rel="noopener" style="color:var(--lime)">@rapgoff</a></div></div></div>
- <a class="back" href="/">← все выпуски</a>
-</article>`;
-  fs.writeFileSync(path.join(dir, "index.html"), page({ title: `${it.title} — rapgof`, desc: it.desc, url: url(it), body }));
+  const pdfBtn = it.pdf ? `<a class="btn btn-p" href="${url(it)}${esc(it.pdf)}" download>${ICO.dl}<span>Скачать PDF</span></a>` : "";
+  const reelBtn = it.reel ? `<a class="btn${pdfBtn ? "" : " btn-p"}" href="${esc(it.reel)}" target="_blank" rel="noopener"><span>${watch(it)}</span>${ICO.ne}</a>` : "";
+  const cov = it.reel ? `<a class="cov-link" href="${esc(it.reel)}" target="_blank" rel="noopener" aria-label="${watch(it)}">${cover(it, true)}<span class="cov-play">▶ ${watch(it)}</span></a>` : cover(it, true);
+  const others = items.filter((o) => o.slug !== it.slug).slice(0, 4);
+  const body = `<article class="mat"><div class="wrap">
+ <a class="back" href="/">← Все материалы</a>
+ <header class="mh" data-enter><div class="mh-cov">${cov}</div><div class="mh-txt"><div class="mh-meta">${chip(it)}<span class="meta">${ruDate(it.date)} · № ${pad(it.n)}${it.tool ? " · " + esc(it.tool) : ""}</span></div><h1>${esc(it.title)}</h1>${it.desc ? `<p class="lead">${esc(it.desc)}</p>` : ""}
+  ${pdfBtn || reelBtn ? `<div class="acts">${pdfBtn}${reelBtn}</div>` : ""}
+  <ul class="m-tags">${allTags(it).map((t) => `<li>${esc(hash(t))}</li>`).join("")}</ul></div></header>
+ <div class="mbody"><div class="md">${marked.parse(it.body)}</div>
+  <aside class="m-end"><img src="/img/jump.webp" alt="Робот rapgoff прыгает от радости" width="404" height="420" loading="lazy"><div><h2>Получилось? Покажи</h2><p>Отметь @rapgoff в рилсе или сторис, лучшие работы покажу у себя.</p><a class="btn btn-p" href="${IG}" target="_blank" rel="noopener"><span>Отметить в Instagram</span>${ICO.ne}</a></div></aside></div>
+ ${others.length ? `<section class="more"><h2>Ещё материалы</h2><div class="more-grid">${others.map(row).join("")}</div></section>` : ""}
+</div></article>`;
+  fs.writeFileSync(path.join(dir, "index.html"), page({ title: `${it.title} — rapgof`, desc: it.desc, url: url(it), body, cls: "page", og: it.cover ? coverUrl(it) : "" }));
 }
 
 // search index
-fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify(items.map((it) => ({ slug: it.slug, n: it.n, type: it.type, title: it.title, desc: it.desc, tool: it.tool || "", tags: it.tags, text: plain(it.body) }))));
+const plain = (md) => md.replace(/```[\s\S]*?```/g, (c) => c.replace(/```\w*/g, "")).replace(/[#>*_`|\[\]()-]/g, " ").replace(/\s+/g, " ").trim();
+fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify(items.map((it) => ({ slug: it.slug, text: [it.title, it.desc, it.tool, it.tags.join(" "), plain(it.body)].join(" ") }))));
 
 // home
-const guides = items.filter((x) => x.type === "guide").length;
-const prompts = items.filter((x) => x.type === "prompt").length;
-const latest = items[0];
-const row = (it) => `<a class="item" href="${url(it)}" data-slug="${esc(it.slug)}" data-type="${it.type}">${it.cover ? `<img class="thumb" src="${coverUrl(it)}" alt="" loading="lazy" style="view-transition-name:cv-${it.n}">` : `<span class="thumb none">${pad(it.n)}</span>`}<span><span class="n">${pad(it.n)}</span><b>${esc(it.title)}</b><small>${typePill(it)}${esc([it.tool, ...it.tags].filter(Boolean).join(" · "))}</small></span><span class="ar">→</span></a>`;
+const count = (t) => items.filter((x) => x.type === t).length;
+const tabs = Object.keys(TABS).filter((t) => count(t) || ALWAYS.includes(t));
+const tags = [...new Set(items.flatMap(allTags))];
+const latest = items.find((x) => x.date === items[0]?.date && x.type === "guide") || items[0];
+const guides = items.filter((x) => x.type === "guide");
+const feat = [...guides].sort((a, b) => b.body.length - a.body.length)[0];
+const pdfs = items.filter((x) => x.pdf).length;
+const stats = [["Материалов", pad(items.length)], pdfs ? ["PDF-гайдов", pad(pdfs)] : ["Гайдов", pad(guides.length)], ["Цена", "БЕСПЛАТНО"], ["Регистрация", "не нужна"]];
 const home = `
-<div class="tabs" role="group" aria-label="Тип"><button class="tab" data-type="all" aria-pressed="true">Все <span class="cnt">${items.length}</span></button>${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<button class="tab" data-type="${t}" aria-pressed="false">${TABS[t]}</button>`).join("")}</div>
-<section class="hero">
- <button class="buddy" type="button" aria-label="Пушистик"><span class="hop"><img class="masc" src="/img/point.png" alt="" data-poses="point,wave,listen,jump"></span></button>
- <p class="label">промпты · гайды · воркфлоу · обзоры</p>
- <h1>Всё из рилсов — <span class="hl">по шагам</span></h1>
- <p class="lead">В рилсе коротко, здесь полностью: промпты целиком, шаги, ссылки и цены. Бесплатно, без регистрации.</p>
-</section>
-<label class="glass search"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="#9a9a93" stroke-width="2.6"/><path d="M15 15l6 6" stroke="#9a9a93" stroke-width="2.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Поиск: видео, Claude, озвучка…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по гайдам и промптам"><button id="clear" class="clear" type="button" aria-label="Очистить" hidden>×</button></label>
-<div class="glass spec">${Object.keys(TABS).filter((t) => items.some((x) => x.type === t)).map((t) => `<div class="r"><span>${TABS[t]}</span><b data-count="${items.filter((x) => x.type === t).length}">${items.filter((x) => x.type === t).length}</b></div>`).join("")}<div class="r"><span>Доступ</span><b>БЕСПЛАТНО</b></div></div>
-${latest ? `<section class="feat" id="feat"><p class="label">свежий · выпуск ${pad(latest.n)} · ${TYPE[latest.type]}</p><h2>${esc(latest.title)}</h2>
- <div class="glass card${latest.cover ? " with-cover" : ""}">${coverBlock(latest, "mid")}<div class="txt">${latest.desc ? `<p>${esc(latest.desc)}</p>` : ""}<div class="pills">${meta(latest)}</div><div class="btns"><a class="btn lime" href="${url(latest)}">Открыть ${TYPE[latest.type]} →</a>${latest.reel ? `<a class="btn" href="${esc(latest.reel)}" target="_blank" rel="noopener">${watch(latest)}</a>` : ""}</div></div></div></section>` : `<div id="feat"></div>`}
-<section class="glass list"><div class="head"><p class="label" id="list-head">Все выпуски</p></div>
- <div id="items">${items.map(row).join("")}</div>
- <div class="empty" id="empty"><img class="masc" src="/img/jump.png" alt=""><div><b>Ничего не нашлось</b><div class="muted" style="font-size:14px">Попробуй другое слово или <a href="${TG}" style="color:var(--lime)">напиши мне</a></div></div></div>
-</section>`;
-fs.writeFileSync(path.join(OUT, "index.html"), page({ title: "rapgof — гайды и промпты из рилсов", desc: "Бесплатные гайды и промпты из рилсов @rapgoff: шаги, промпты и ссылки, чтобы повторить за минуту.", url: "/", body: home, home: true }));
-fs.writeFileSync(path.join(OUT, "404.html"), page({ title: "Не найдено — rapgof", desc: "", url: "/404", body: `<section class="hero"><img class="masc" src="/img/jump.png" alt=""><p class="label">ошибка 404</p><h1>Такой страницы <span class="hl">нет</span></h1><p class="lead">Возможно, гайд переехал. Поищи на главной.</p><div class="btns"><a class="btn lime" href="/">На главную →</a></div></section>`, home: true }));
+ <section class="hero"><div class="wrap" style="display:flex;flex-direction:column;flex:1" data-enter>
+  <div class="hero-row lab"><span>(01) Гайды · промпты · туториалы</span><span>Из рилсов @rapgoff</span></div>
+  <h1>Гайды и промпты <span>по нейросетям</span></h1>
+  <div class="hero-b gz">
+   <div style="grid-column:1/span 5"><p class="lead">Всё из рилсов полностью: промпты целиком, шаги, ссылки и цены. ${pdfs ? "Читай на сайте или скачивай PDF." : "Всё бесплатно и без регистрации."}</p>${latest ? `<a class="latest" href="${url(latest)}">${cover(latest, true)}<span><span class="lab">Из последнего рилса · ${ruDate(latest.date)}</span><b>${esc(latest.title)}</b></span><span class="go">${ICO.ar}</span></a>` : ""}</div>
+   <dl class="stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+   <img class="buddy" src="/img/point.webp" alt="Лаймовый робот rapgoff показывает налево" width="387" height="420">
+  </div>
+ </div></section>
 
-console.log(`built ${items.length} items (${guides} guides, ${prompts} prompts) → docs/`);
+ <section class="sec" id="cat"><div class="wrap">
+  <div class="sec-h"><h2>Индекс<sup id="cnt">${pad(items.length)}</sup></h2><label class="search"><span class="search-i">${ICO.se}</span><input id="q" type="search" placeholder="Найти: видео, Claude, карты…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по материалам"><button class="search-x" id="clr" type="button" aria-label="Очистить поиск" hidden>×</button></label></div>
+  <div class="filters"><div class="segs" role="group" aria-label="Тип материала"><button class="seg" type="button" data-t="all" aria-pressed="true">Все<span class="n">${items.length}</span></button>${tabs.map((t) => `<button class="seg" type="button" data-t="${t}" aria-pressed="false">${TABS[t]}<span class="n">${count(t)}</span></button>`).join("")}</div><div class="tags" role="group" aria-label="Темы">${tags.map((t) => `<button class="tag" type="button" data-g="${esc(t)}" aria-pressed="false">${esc(hash(t))}</button>`).join("")}</div></div>
+  <div class="tbl"><div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="to"></i><i></i><i></i></div>
+  <div class="thead lab" aria-hidden="true"><span>№</span><span></span><span>Материал</span><span>Тип</span><span class="to">Инструменты</span><span>Дата</span><span></span></div>
+  <div id="list">${items.map(row).join("")}</div>
+  <div class="empty list-empty" id="empty" hidden><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420" loading="lazy"><p class="empty-h" id="empty-h">Ничего не нашлось</p><p class="empty-p" id="empty-p">Попробуй другое слово или сбрось фильтры.</p><button class="btn" type="button" data-reset>Сбросить фильтры</button></div></div>
+ </div></section>
+${feat ? `
+ <section class="sec" style="padding-top:0"><div class="wrap feat gz">
+  <a class="feat-cov" href="${url(feat)}">${cover(feat)}</a>
+  <div class="feat-txt"><p class="lab">(02) Самый полный гайд · ${feat.toc.length} ${feat.toc.length > 4 ? "разделов" : "раздела"}</p><h2>${esc(feat.title)}</h2>${feat.desc ? `<p>${esc(feat.desc)}</p>` : ""}
+   <ol class="feat-toc">${feat.toc.map((t, i) => `<li><b>${pad(i + 1)}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+   <div class="acts"><a class="btn btn-p" href="${url(feat)}"><span>Читать гайд</span>${ICO.ar}</a>${feat.pdf ? `<a class="btn" href="${url(feat)}${esc(feat.pdf)}" download>${ICO.dl}<span>Скачать PDF</span></a>` : ""}</div></div>
+ </div></section>` : ""}
+
+ <section class="band"><div class="wrap band-in">
+  <div style="grid-column:1/span 8"><p>(03) Предложи тему</p><h2>Нужен гайд по другой нейросети? Напиши, сделаю.</h2><a class="btn" href="${TG}" target="_blank" rel="noopener"><span>Напиши мне</span>${ICO.ne}</a></div>
+  <img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy">
+ </div></section>`;
+fs.writeFileSync(path.join(OUT, "index.html"), page({ title: "rapgof — гайды и промпты по нейросетям", desc: "Гайды, промпты и туториалы по нейросетям из рилсов @rapgoff: промпты целиком, шаги, ссылки и цены. Бесплатно, без регистрации.", url: "/", body: home }));
+fs.writeFileSync(path.join(OUT, "404.html"), page({ title: "Не найдено — rapgof", desc: "", url: "/404", cls: "page", body: `<section class="err"><div class="wrap"><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420"><p class="lab">ошибка 404</p><h1>Такой страницы нет</h1><p>Возможно, материал переехал. Поищи в индексе.</p><a class="btn btn-p" href="/#cat"><span>Открыть индекс</span>${ICO.ar}</a></div></section>` }));
+
+console.log(`built ${items.length} items → docs/`);
