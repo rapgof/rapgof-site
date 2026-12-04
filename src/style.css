@@ -295,3 +295,26 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 .err p{color:var(--mu);margin:16px 0 28px}
 @media(max-width:600px){.md td{display:block;width:auto!important;padding:4px 0}.md tr{display:block;padding-block:8px;border-top:1px solid var(--line)}.md td{border:0}}
 .row[hidden]{display:none}
+
+/* packs, media in guides, skills table */
+.chip-pack{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.row:hover .chip-pack{background:#111;color:var(--acc);box-shadow:none}
+.md video,.md figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0f0f10}
+.md figure{margin:16px 0 0}
+.md figure.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.tbl.is-sk .cols,.tbl.is-sk .thead,.tbl.is-sk #list{display:none}
+.sk-note{padding-block:14px;border-top:1px solid var(--ink)}
+.sk-head,.sk{display:grid;grid-template-columns:48px minmax(180px,.8fr) minmax(0,1.6fr) 120px 44px;gap:24px;align-items:center}
+.sk-head{padding-block:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sk{padding-block:18px;border-bottom:1px solid var(--line);transition:background 160ms,padding 220ms cubic-bezier(.22,1,.36,1)}
+.sk[hidden]{display:none}
+.sk .no{font:500 14px var(--fm);color:var(--mu)}
+.sk-n b{display:block;font:700 clamp(18px,1.6vw,22px)/1.2 var(--fd);letter-spacing:-.015em;overflow-wrap:anywhere}
+.sk-n small{display:block;margin-top:4px;font:400 12px var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.sk-d{color:#c8c7c1;font-size:15px;line-height:1.45}
+.sk-s{font:500 14px var(--fm);color:var(--acc);white-space:nowrap}
+.sk .go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+.sk .go svg{width:18px;height:18px}
+@media(hover:hover) and (pointer:fine){.sk:hover{background:var(--acc);color:#111;padding-inline:16px}.sk:hover .no,.sk:hover small,.sk:hover .sk-d,.sk:hover .sk-s{color:#2b2b2b}.sk:hover .go{background:#111;border-color:#111;color:var(--acc)}}
+@media(max-width:900px){.sk-head{display:none}.sk{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.sk .no,.sk .go{display:none}.sk-d{grid-column:1/-1}.sk-s{grid-row:1;grid-column:2}}
+@media(max-width:600px){.md figure.pair{grid-template-columns:1fr}}

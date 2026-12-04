@@ -30,6 +30,7 @@
   if (!list) return;
   const norm = (s) => (s || "").toLowerCase().replace(/ё/g, "е");
   const rows = [...list.querySelectorAll(".row")];
+  const sks = [...document.querySelectorAll("#skills .sk")], skBox = document.getElementById("skills"), tbl = list.closest(".tbl");
   const q = document.getElementById("q"), clr = document.getElementById("clr"), cnt = document.getElementById("cnt");
   const empty = document.getElementById("empty"), eh = document.getElementById("empty-h"), ep = document.getElementById("empty-p");
   const segs = [...document.querySelectorAll("[data-t]")], tags = [...document.querySelectorAll("[data-g]")];
@@ -41,16 +42,20 @@
   function apply() {
     const words = norm(st.q).trim().split(/\s+/).filter(Boolean);
     let shown = 0;
+    const isSk = st.type === "skill";
+    tbl.classList.toggle("is-sk", isSk);
+    skBox.hidden = !isSk;
+    if (isSk) for (const k of sks) { const ok = words.every((w) => k.dataset.text.includes(w)); k.hidden = !ok; if (ok) shown++; }
     for (const r of rows) {
       const ok = (st.type === "all" || r.dataset.type === st.type) && (!st.tag || r.dataset.tags.split("|").includes(st.tag)) && words.every((w) => text[r.dataset.slug].includes(w));
-      r.hidden = !ok;
-      if (ok) shown++;
+      r.hidden = !ok || isSk;
+      if (ok && !isSk) shown++;
     }
     cnt.textContent = String(shown).padStart(2, "0");
     segs.forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === st.type));
     tags.forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === st.tag));
     clr.hidden = !st.q;
-    const soon = !shown && st.type === "skill" && !st.tag && !words.length;
+    const soon = false;
     eh.textContent = soon ? "Скиллы скоро" : "Ничего не нашлось";
     ep.textContent = soon ? "Здесь будут скиллы для Claude: ставишь один раз и вызываешь командой." : "Попробуй другое слово или сбрось фильтры.";
     empty.hidden = shown > 0;

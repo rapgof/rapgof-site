@@ -17,8 +17,10 @@ const TG = "https://t.me/rapgof";
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = (n) => String(n).padStart(2, "0");
 const ruDate = (d) => (d ? d.split("-").reverse().join(".") : "");
-const TYPE = { guide: "Гайд", prompt: "Промпт", tut: "Туториал", skill: "Скилл", workflow: "Воркфлоу", review: "Обзор" };
-const TABS = { guide: "Гайды", prompt: "Промпты", tut: "Туториалы", workflow: "Воркфлоу", review: "Обзоры", skill: "Claude Skills" };
+const TYPE = { guide: "Гайд", prompt: "Промпт", tut: "Туториал", pack: "Пак", skill: "Скилл", workflow: "Воркфлоу", review: "Обзор" };
+const TABS = { guide: "Гайды", prompt: "Промпты", tut: "Туториалы", pack: "Паки", workflow: "Воркфлоу", review: "Обзоры", skill: "Claude Skills" };
+const SK = JSON.parse(fs.readFileSync(path.join(ROOT, "content/skills.json"), "utf8"));
+const SKILLS = SK.skills;
 const ALWAYS = ["skill"]; // tabs shown even while empty
 
 function parse(file) {
@@ -33,10 +35,12 @@ function parse(file) {
   fm.n = Number(fm.n);
   fm.tags = fm.tags ? fm.tags.split(",").map((s) => s.trim()).filter(Boolean) : [];
   fm.draft = fm.draft === "true";
+  fm.feature = fm.feature === "true";
   fm.type = TYPE[fm.type] ? fm.type : "guide";
   fm.source = fm.source === "carousel" ? "carousel" : "reel";
   fm.body = m[2];
-  fm.toc = [...m[2].matchAll(/^##\s+(.+)$/gm)].map((h) => h[1].replace(/^Шаг\s+\d+[^.]*\.\s*/, "").trim()).filter((h) => !/^Что нужно/i.test(h));
+  const inside = m[2].match(/^## Что внутри[^\n]*\n+((?:\d+\..*\n?)+)/m);
+  fm.toc = inside ? inside[1].trim().split("\n").map((l) => l.replace(/^\d+\.\s*/, "").replace(/\*\*/g, "").replace(/[.:]$/, "").trim()) : [...m[2].matchAll(/^##\s+(.+)$/gm)].map((h) => h[1].replace(/^Шаг\s+\d+[^.]*\.\s*/, "").trim()).filter((h) => !/^Что нужно/i.test(h));
   return fm;
 }
 
@@ -72,6 +76,7 @@ function cover(it, eager) {
   const glyph = it.type === "prompt" ? "&gt;_" : it.type === "skill" ? "/" : "▶";
   return `<span class="cov"><span class="pc"><span class="pc-top"><span>@RAPGOFF</span><span>${TYPE[it.type].toUpperCase()} · ${YEAR}</span></span><span class="pc-glyph" aria-hidden="true">${glyph}</span><span class="pc-t">${esc(it.title)}</span><span class="pc-b">${esc(allTags(it).slice(0, 3).join(" · "))}</span></span></span>`;
 }
+const mb = (f) => `${(fs.statSync(f).size / 1048576).toFixed(1).replace(".", ",")} МБ`;
 const updated = items.map((x) => x.date).filter(Boolean).sort().pop();
 
 const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
@@ -124,7 +129,9 @@ for (const it of items) {
   fs.mkdirSync(dir, { recursive: true });
   if (it.pdf) fs.copyFileSync(path.join(ROOT, "content/files", it.pdf), path.join(dir, it.pdf));
   if (it.cover) fs.copyFileSync(path.join(ROOT, "content/files", it.cover), path.join(dir, "cover" + path.extname(it.cover)));
-  const pdfBtn = it.pdf ? `<a class="btn btn-p" href="${url(it)}${esc(it.pdf)}" download>${ICO.dl}<span>Скачать PDF</span></a>` : "";
+  if (it.zip) fs.copyFileSync(path.join(ROOT, "content/files", it.zip), path.join(dir, it.zip));
+  if (it.assets) fs.cpSync(path.join(ROOT, "content/files", it.assets), dir, { recursive: true });
+  const pdfBtn = it.pdf ? `<a class="btn btn-p" href="${url(it)}${esc(it.pdf)}" download>${ICO.dl}<span>Скачать PDF · ${mb(path.join(ROOT, "content/files", it.pdf))}</span></a>` : it.zip ? `<a class="btn btn-p" href="${url(it)}${esc(it.zip)}" download>${ICO.dl}<span>Скачать ZIP · ${mb(path.join(ROOT, "content/files", it.zip))}</span></a>` : "";
   const reelBtn = it.reel ? `<a class="btn${pdfBtn ? "" : " btn-p"}" href="${esc(it.reel)}" target="_blank" rel="noopener"><span>${watch(it)}</span>${ICO.ne}</a>` : "";
   const cov = it.reel ? `<a class="cov-link" href="${esc(it.reel)}" target="_blank" rel="noopener" aria-label="${watch(it)}">${cover(it, true)}<span class="cov-play">▶ ${watch(it)}</span></a>` : cover(it, true);
   const others = items.filter((o) => o.slug !== it.slug).slice(0, 4);
@@ -147,10 +154,13 @@ fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify(items.map((it) =>
 // home
 const count = (t) => items.filter((x) => x.type === t).length;
 const tabs = Object.keys(TABS).filter((t) => count(t) || ALWAYS.includes(t));
+const tabCount = (t) => (t === "skill" ? SKILLS.length : count(t));
+const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(".", ",").replace(/,0$/, "")} тыс.` : String(n));
+const skRow = (k, i) => `<a class="sk" href="${esc(k.url)}" target="_blank" rel="noopener" data-text="${esc((k.name + " " + k.repo + " " + k.desc).toLowerCase())}"><span class="no">${pad(i + 1)}</span><span class="sk-n"><b>${esc(k.name)}</b><small>${esc(k.repo)}</small></span><span class="sk-d">${esc(k.desc)}</span><span class="sk-s" title="${k.stars} звёзд на GitHub">★ ${stars(k.stars)}</span><span class="go">${ICO.ne}</span></a>`;
 const tags = [...new Set(items.flatMap(allTags))];
 const latest = items.find((x) => x.date === items[0]?.date && x.type === "guide") || items[0];
 const guides = items.filter((x) => x.type === "guide");
-const feat = [...guides].sort((a, b) => b.body.length - a.body.length)[0];
+const feat = items.find((x) => x.feature) || [...guides].sort((a, b) => b.body.length - a.body.length)[0];
 const pdfs = items.filter((x) => x.pdf).length;
 const stats = [["Материалов", pad(items.length)], pdfs ? ["PDF-гайдов", pad(pdfs)] : ["Гайдов", pad(guides.length)], ["Цена", "БЕСПЛАТНО"], ["Регистрация", "не нужна"]];
 const home = `
@@ -166,10 +176,11 @@ const home = `
 
  <section class="sec" id="cat"><div class="wrap">
   <div class="sec-h"><h2>Индекс<sup id="cnt">${pad(items.length)}</sup></h2><label class="search"><span class="search-i">${ICO.se}</span><input id="q" type="search" placeholder="Найти: видео, Claude, карты…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по материалам"><button class="search-x" id="clr" type="button" aria-label="Очистить поиск" hidden>×</button></label></div>
-  <div class="filters"><div class="segs" role="group" aria-label="Тип материала"><button class="seg" type="button" data-t="all" aria-pressed="true">Все<span class="n">${items.length}</span></button>${tabs.map((t) => `<button class="seg" type="button" data-t="${t}" aria-pressed="false">${TABS[t]}<span class="n">${count(t)}</span></button>`).join("")}</div><div class="tags" role="group" aria-label="Темы">${tags.map((t) => `<button class="tag" type="button" data-g="${esc(t)}" aria-pressed="false">${esc(hash(t))}</button>`).join("")}</div></div>
+  <div class="filters"><div class="segs" role="group" aria-label="Тип материала"><button class="seg" type="button" data-t="all" aria-pressed="true">Все<span class="n">${items.length}</span></button>${tabs.map((t) => `<button class="seg" type="button" data-t="${t}" aria-pressed="false">${TABS[t]}<span class="n">${tabCount(t)}</span></button>`).join("")}</div><div class="tags" role="group" aria-label="Темы">${tags.map((t) => `<button class="tag" type="button" data-g="${esc(t)}" aria-pressed="false">${esc(hash(t))}</button>`).join("")}</div></div>
   <div class="tbl"><div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="to"></i><i></i><i></i></div>
   <div class="thead lab" aria-hidden="true"><span>№</span><span></span><span>Материал</span><span>Тип</span><span class="to">Инструменты</span><span>Дата</span><span></span></div>
   <div id="list">${items.map(row).join("")}</div>
+  <div class="skills" id="skills" hidden><p class="sk-note lab">Скиллы, на которых я делаю рилсы. Звёзды GitHub на ${ruDate(SK.checked)}</p><div class="sk-head lab" aria-hidden="true"><span>№</span><span>Скилл</span><span>Что делает</span><span>GitHub</span><span></span></div>${SKILLS.map(skRow).join("")}</div>
   <div class="empty list-empty" id="empty" hidden><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420" loading="lazy"><p class="empty-h" id="empty-h">Ничего не нашлось</p><p class="empty-p" id="empty-p">Попробуй другое слово или сбрось фильтры.</p><button class="btn" type="button" data-reset>Сбросить фильтры</button></div></div>
  </div></section>
 ${feat ? `

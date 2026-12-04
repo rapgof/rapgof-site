@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Из плана квартиры — видеотур по дому — rapgof</title>
+<meta name="description" content="Проход по дому из одного чертежа: Claude строит дом в Blender, ведёт камеру по линии, нейросеть делает фото комнат, Seedance 2.5 — видео. 5 промптов.">
+<meta property="og:type" content="website"><meta property="og:title" content="Из плана квартиры — видеотур по дому — rapgof"><meta property="og:description" content="Проход по дому из одного чертежа: Claude строит дом в Blender, ведёт камеру по линии, нейросеть делает фото комнат, Seedance 2.5 — видео. 5 промптов."><meta property="og:url" content="https://rapgof.com/g/floorplan-videotour/"><meta property="og:image" content="https://rapgof.com/g/floorplan-videotour/cover.jpg">
+<meta name="theme-color" content="#19191b">
+<link rel="icon" href="/img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Onest:wght@800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=mx9bubq8">
+</head>
+<body class="page">
+<a class="skip" href="#main">К содержанию</a>
+<div class="bg" aria-hidden="true"><video id="bgv" muted loop playsinline autoplay preload="metadata"></video></div>
+<header class="top"><div class="wrap top-in">
+ <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="30" height="30">rapgoff<em>/ библиотека</em></a>
+ <p class="top-c lab"><i></i>Обновлено 03.12.2026</p>
+ <nav class="top-r" aria-label="Соцсети"><a href="https://www.instagram.com/rapgoff/" target="_blank" rel="noopener"><span>Instagram</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://t.me/rapgof" target="_blank" rel="noopener"><span>Telegram</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></nav>
+</div></header>
+<main id="main"><article class="mat"><div class="wrap">
+ <a class="back" href="/">← Все материалы</a>
+ <header class="mh" data-enter><div class="mh-cov"><span class="cov"><img src="/g/floorplan-videotour/cover.jpg" alt="Обложка: Из плана квартиры — видеотур по дому" decoding="async"></span></div><div class="mh-txt"><div class="mh-meta"><span class="chip chip-tut">Туториал</span><span class="meta">02.12.2026 · № 08 · Claude</span></div><h1>Из плана квартиры — видеотур по дому</h1><p class="lead">Проход по дому из одного чертежа: Claude строит дом в Blender, ведёт камеру по линии, нейросеть делает фото комнат, Seedance 2.5 — видео. 5 промптов.</p>
+  
+  <ul class="m-tags"><li>#Claude</li><li>#Blender</li><li>#Seedream5.5</li><li>#Seedance2.5</li><li>#видео</li><li>#недвижимость</li></ul></div></header>
+ <div class="mbody"><div class="md"><p>Проход по дому из одного чертежа: без съёмки, оператора и 3D-навыков. Claude собирает дом в Blender по плану, ведёт камеру по нарисованной линии, нейросеть превращает белые кадры в фото, а Seedance 2.5 делает из них видеотур.</p>
+<h2>Что нужно</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Claude, подключённый к Blender</strong></td>
+<td>для шагов 1–2</td>
+</tr>
+<tr>
+<td><strong>Seedream 5.5</strong></td>
+<td>или другая модель для фото, шаги 3–4</td>
+</tr>
+<tr>
+<td><strong>Seedance 2.5</strong></td>
+<td>через Higgsfield, Magnific, fal или Replicate, шаг 5</td>
+</tr>
+<tr>
+<td><strong>План квартиры</strong></td>
+<td>картинкой или PDF</td>
+</tr>
+</tbody></table>
+<h2>Шаг 1. План → 3D-дом в Blender</h2>
+<p>Прикрепи к сообщению план квартиры и отправь промпт. Claude соберёт дом в Blender по чертежу: стены, проёмы и мебель там же, где на плане. В ответ пришлёт белую модель сверху, без крыши.</p>
+<p>Нужно: Claude, подключённый к Blender.</p>
+<p><strong>Пример:</strong> слева план, справа белая модель, которую вернул Claude.</p>
+<figure class="pair"><img src="01-plan.jpg" alt="План квартиры" loading="lazy"><img src="01-model.jpg" alt="Белая модель дома в Blender" loading="lazy"></figure>
+
+<p><video src="build.mp4" controls muted playsinline preload="metadata"></video></p>
+<div class="code prompt"><div class="bar"><span class="label">промпт · 17 слов</span><button class="btn btn-s" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Rebuild this house in Blender from the attached floor plan and send me a preview from above.</pre></div><h2>Шаг 2. Линия на плане → движение камеры</h2>
+<p>Нарисуй на плане одну линию: откуда начинается проход и где заканчивается. Прикрепи план с линией и отправь промпт. Claude превратит линию в движение камеры: высота глаз 1,5 м, широкий объектив 21 мм, в каждой комнате камера замедляется.</p>
+<p>Это черновое видео из Blender потом станет «скелетом» для нейросети: она повторит его движение.</p>
+<p><strong>Пример:</strong> план с линией (в этом доме маршрут 9,7 м) и 12-секундный проход камеры в Blender.</p>
+<figure class="pair"><img src="02-line.jpg" alt="План с линией маршрута камеры" loading="lazy"><video src="move.mp4" controls muted playsinline preload="metadata"></video></figure>
+
+<div class="code prompt"><div class="bar"><span class="label">промпт · 25 слов</span><button class="btn btn-s" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Animate a camera along this line at about 1.5 m eye height, 21 mm lens, slowing down in every room, and send me the preview.</pre></div><h2>Шаг 3. Белый кадр → фото первой комнаты</h2>
+<p>Возьми первый кадр из прохода камеры в Blender и прикрепи его. Промпт превращает белый 3D-кадр в фотографию настоящего жилого дома: камера, стены, окна и мебель остаются на своих местах, а нейросеть добавляет материалы, свет, картины и вид за окном.</p>
+<p>Главное: материалы и свет (зелёный мрамор, тёмный орех, латунь, сумерки с тёплыми лампами) пиши одинаково во всех промптах слово в слово. Так все комнаты выглядят одним домом.</p>
+<p>В гайде фото делали в Seedream 5.5.</p>
+<p><strong>Пример:</strong> белый кадр из Blender → готовое фото первой комнаты.</p>
+<figure class="pair"><img src="03-white.jpg" alt="Белый кадр из Blender" loading="lazy"><img src="03-photo.jpg" alt="Готовое фото первой комнаты" loading="lazy"></figure>
+
+<div class="code prompt"><div class="bar"><span class="label">промпт · 313 слов</span><button class="btn btn-s" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Turn the attached white 3D line render into a real photograph of a real, built and lived-in house. The render is the exact blueprint: keep the same camera position, lens, perspective and framing, the same walls, ceiling height, door openings and window frames, and every piece of furniture in exactly the same place, size and shape. Do not add, remove or move walls, windows, doors or furniture, and do not invent extra rooms. Dress the architecture richly instead: no wall is left blank or flat, every wall carries the finishes, art, lights and objects described below. Replace the flat tan band outside the windows with a real landscape. View from the entry hall through a wide cased opening into the great room and the dining area with a long table, chairs and two pendant lamps in front of floor-to-ceiling windows. Interior style: noir modern luxury. Fluted smoked-walnut wall panels, a book-matched dark green marble feature wall, deep charcoal plaster, honed black marble counters and kitchen island, brushed brass details, dark polished microcement floor, cognac leather seats, black window frames. Art and objects: a large moody abstract oil painting under a brass picture light, sculptural alabaster wall sconces glowing amber, a bronze sculpture on a plinth, smoked-glass vases. Light: deep blue dusk outside, pools of warm light from pendants, sconces and hidden LED coves, strong contrast and reflections on the floor. Outside: a mountain silhouette at twilight. Cinematic editorial interior photograph in the spirit of Architectural Digest and Kinfolk: layered light, depth, atmosphere, rich contrast and colour. Shot on a full-frame camera with a 21 mm lens at 1.5 m eye height, straight verticals, true-to-life exposure, real material texture with natural imperfections, real shadows and reflections, subtle film grain. It must look like a photo of an existing home, not a 3D render, not CGI, not an illustration. No people, no text, no watermark.</pre></div><h2>Шаг 4. Белый кадр → фото последней комнаты</h2>
+<p>То же самое для последнего кадра прохода (здесь это кухня). Прикрепи последний кадр из Blender и первое готовое фото: второе изображение нужно, чтобы нейросеть повторила его материалы, цвета и свет, но не композицию.</p>
+<p>Текст про материалы и свет тот же, что в промпте 3, слово в слово.</p>
+<p><strong>Пример:</strong> белый кадр кухни → готовое фото кухни.</p>
+<figure class="pair"><img src="04-white.jpg" alt="Белый кадр кухни" loading="lazy"><img src="04-photo.jpg" alt="Готовое фото кухни" loading="lazy"></figure>
+
+<div class="code prompt"><div class="bar"><span class="label">промпт · 345 слов</span><button class="btn btn-s" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Turn the attached white 3D line render into a real photograph of a real, built and lived-in house. The render is the exact blueprint: keep the same camera position, lens, perspective and framing, the same walls, ceiling height, door openings and window frames, and every piece of furniture in exactly the same place, size and shape. Do not add, remove or move walls, windows, doors or furniture, and do not invent extra rooms. Dress the architecture richly instead: no wall is left blank or flat, every wall carries the finishes, art, lights and objects described below. Replace the flat tan band outside the windows with a real landscape. Kitchen: a large island with round stools in the foreground, a counter run with a sink under a wide window, more counters with a cooktop along the right wall, a tall fridge at the far right, two cone pendant lamps above. Interior style: noir modern luxury. Fluted smoked-walnut wall panels, a book-matched dark green marble feature wall, deep charcoal plaster, honed black marble counters and kitchen island, brushed brass details, dark polished microcement floor, cognac leather seats, black window frames. Art and objects: a large moody abstract oil painting under a brass picture light, sculptural alabaster wall sconces glowing amber, a bronze sculpture on a plinth, smoked-glass vases. Light: deep blue dusk outside, pools of warm light from pendants, sconces and hidden LED coves, strong contrast and reflections on the floor. Outside: a mountain silhouette at twilight. The second attached image is another photo of the same house: use it only to match materials, colours and light, not its composition. Cinematic editorial interior photograph in the spirit of Architectural Digest and Kinfolk: layered light, depth, atmosphere, rich contrast and colour. Shot on a full-frame camera with a 21 mm lens at 1.5 m eye height, straight verticals, true-to-life exposure, real material texture with natural imperfections, real shadows and reflections, subtle film grain. It must look like a photo of an existing home, not a 3D render, not CGI, not an illustration. No people, no text, no watermark.</pre></div><h2>Шаг 5. Видеотур в Seedance 2.5</h2>
+<p>Последний шаг. Попроси Claude сгенерировать видео в Seedance 2.5 через подключённый сервис (Higgsfield, Magnific, fal, Replicate и другие). Видео из Blender задаёт движение камеры, первое фото — начальный кадр, последнее фото — конечный. Нейросеть не придумывает комнаты, а идёт по готовому маршруту.</p>
+<p>Ниже две версии: короткая для Claude и полный промпт для самого видео, если генерируешь вручную.</p>
+<p><strong>Пример:</strong> черновой проход из Blender и готовый видеотур — то же движение, но уже настоящий дом.</p>
+<p><video src="walk.mp4" controls muted playsinline preload="metadata"></video></p>
+<div class="code prompt"><div class="bar"><span class="label">промпт · 49 слов</span><button class="btn btn-s" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Use Higgsfield MCP to generate the finished walkthrough with Seedance 2.5. Use the Blender camera move as the driving video, the first room still as the start frame and the last room still as the end frame. Follow the camera path and keep the layout, materials and lighting consistent.</pre></div><p>Полный промпт для самого видео, если генерируешь вручную: видео из Blender — reference, первое фото — start frame, последнее — end frame.</p>
+<div class="code prompt"><div class="bar"><span class="label">промпт · 238 слов</span><button class="btn btn-s" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Скопировать</span></button></div><pre>Photorealistic continuous first-person walkthrough filmed inside a real house, one unbroken shot. The reference video is only a camera-motion guide: copy its camera path, speed and every turn exactly, but never show its white or grey 3D model look. Every frame, from the very first one, is real footage that looks exactly like the first image; the room geometry, walls, openings, windows and furniture positions stay as in the guide. Start exactly on the first image and end exactly on the last image. Smooth gimbal glide at 1.5 m eye height, 21 mm lens, level horizon; the camera slows down as it enters the last room and settles. Interior style: noir modern luxury. Fluted smoked-walnut wall panels, a book-matched dark green marble feature wall, deep charcoal plaster, honed black marble counters and kitchen island, brushed brass details, dark polished microcement floor, cognac leather seats, black window frames. Art and objects: a large moody abstract oil painting under a brass picture light, sculptural alabaster wall sconces glowing amber, a bronze sculpture on a plinth, smoked-glass vases. Light: deep blue dusk outside, pools of warm light from pendants, sconces and hidden LED coves, strong contrast and reflections on the floor. Outside: a mountain silhouette at twilight. Real camera footage with natural light, true-to-life materials and reflections, not CGI. Static interior: nothing moves except the camera, no people, no morphing walls, no new doors or furniture appearing, no cuts, no text.</pre></div><blockquote>
+<p>Идея и материалы примера: Gui Paulino (@guipaulinooo) × Higgsfield.</p>
+</blockquote>
+</div>
+  <aside class="m-end"><img src="/img/jump.webp" alt="Робот rapgoff прыгает от радости" width="404" height="420" loading="lazy"><div><h2>Получилось? Покажи</h2><p>Отметь @rapgoff в рилсе или сторис, лучшие работы покажу у себя.</p><a class="btn btn-p" href="https://www.instagram.com/rapgoff/" target="_blank" rel="noopener"><span>Отметить в Instagram</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></aside></div>
+ <section class="more"><h2>Ещё материалы</h2><div class="more-grid"><a class="row" href="/g/dot-chatgpt/" data-slug="dot-chatgpt" data-type="guide" data-tags="ChatGPT|Dot|агенты|OpenAI"><span class="no">09</span><span class="th"><span class="cov"><img src="/g/dot-chatgpt/cover.jpg" alt="Обложка: Dot: ChatGPT, который пишет первым" loading="lazy" decoding="async"></span></span><span class="ti">Dot: ChatGPT, который пишет первым</span><span class="ty" data-d="03.12.2026"><span class="chip chip-guide">Гайд</span></span><span class="to">ChatGPT, Dot, агенты</span><span class="da">03.12.2026</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="row" href="/g/which-ai/" data-slug="which-ai" data-type="guide" data-tags="Claude|ChatGPT|Gemini|Kimi|Grok|сравнение"><span class="no">07</span><span class="th"><span class="cov"><img src="/g/which-ai/cover.jpg" alt="Обложка: Какую нейросеть брать под задачу" loading="lazy" decoding="async"></span></span><span class="ti">Какую нейросеть брать под задачу</span><span class="ty" data-d="02.12.2026"><span class="chip chip-guide">Гайд</span></span><span class="to">Claude, ChatGPT, Gemini</span><span class="da">02.12.2026</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="row" href="/g/sfx-pack-129/" data-slug="sfx-pack-129" data-type="pack" data-tags="SFX|звук|монтаж|рилсы|Claude Code"><span class="no">06</span><span class="th"><span class="cov"><img src="/g/sfx-pack-129/cover.jpg" alt="Обложка: 129 звуков для рилс" loading="lazy" decoding="async"></span></span><span class="ti">129 звуков для рилс</span><span class="ty" data-d="01.12.2026"><span class="chip chip-pack">Пак</span></span><span class="to">SFX, звук, монтаж</span><span class="da">01.12.2026</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="row" href="/g/claude-models/" data-slug="claude-models" data-type="guide" data-tags="Claude|Claude Code|лимиты|effort|сравнение"><span class="no">05</span><span class="th"><span class="cov"><img src="/g/claude-models/cover.jpg" alt="Обложка: Какую модель Claude брать под задачу" loading="lazy" decoding="async"></span></span><span class="ti">Какую модель Claude брать под задачу</span><span class="ty" data-d="30.11.2026"><span class="chip chip-guide">Гайд</span></span><span class="to">Claude, Claude Code, лимиты</span><span class="da">30.11.2026</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></section>
+</div></article></main>
+<footer class="foot"><div class="wrap foot-in">
+ <p class="big" aria-hidden="true">rapgoff</p>
+ <p class="lab">© 2026 rapgoff</p>
+ <a href="https://www.instagram.com/rapgoff/" target="_blank" rel="noopener">Instagram ↗</a>
+ <a href="https://t.me/rapgof" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+</div></footer>
+<div class="toast" role="status"></div>
+<script src="/app.js?v=mx9bubq8" defer></script>
+</body>
+</html>
