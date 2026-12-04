@@ -1,5 +1,5 @@
 ---
-n: 1
+n: 3
 type: guide
 slug: elochnaya-igrushka
 title: Ёлочная игрушка из любого фото

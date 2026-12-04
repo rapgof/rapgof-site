@@ -1,5 +1,5 @@
 ---
-n: 7
+n: 12
 type: guide
 slug: which-ai
 title: Какую нейросеть брать под задачу

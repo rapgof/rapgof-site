@@ -1,5 +1,5 @@
 ---
-n: 9
+n: 14
 type: guide
 slug: dot-chatgpt
 title: "Dot: ChatGPT, который пишет первым"

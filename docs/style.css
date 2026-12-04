@@ -300,6 +300,8 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 .chip-pack{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .row:hover .chip-pack{background:#111;color:var(--acc);box-shadow:none}
 .md video,.md figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0f0f10}
+.md p>img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0f0f10}
+.md audio{display:block;width:100%;margin:8px 0 4px;color-scheme:dark}
 .md figure{margin:16px 0 0}
 .md figure.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .tbl.is-sk .cols,.tbl.is-sk .thead,.tbl.is-sk #list{display:none}

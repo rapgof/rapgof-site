@@ -1,5 +1,5 @@
 ---
-n: 2
+n: 7
 type: guide
 slug: ai-influencer
 title: Как сделать ИИ-инфлюенсера, которого путают с живым

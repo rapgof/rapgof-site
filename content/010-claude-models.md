@@ -1,5 +1,5 @@
 ---
-n: 5
+n: 10
 type: guide
 slug: claude-models
 title: Какую модель Claude брать под задачу

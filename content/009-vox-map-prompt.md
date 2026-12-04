@@ -1,5 +1,5 @@
 ---
-n: 4
+n: 9
 type: prompt
 slug: vox-map-prompt
 title: Промпт для карты в стиле Vox

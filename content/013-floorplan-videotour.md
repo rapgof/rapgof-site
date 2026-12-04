@@ -1,5 +1,5 @@
 ---
-n: 8
+n: 13
 type: tut
 slug: floorplan-videotour
 title: Из плана квартиры — видеотур по дому

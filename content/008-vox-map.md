@@ -1,5 +1,5 @@
 ---
-n: 3
+n: 8
 type: guide
 slug: vox-map
 title: Карта как у Vox — одним промптом в Claude
