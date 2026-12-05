@@ -95,7 +95,7 @@ const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
 <meta name="theme-color" content="#19191b">
 <link rel="icon" href="/img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Onest:wght@800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Onest:wght@800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=${V}">
 </head>
 <body class="${cls}">

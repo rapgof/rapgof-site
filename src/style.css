@@ -1,3 +1,6 @@
+/* Small text: OpenMono (Laterrr font); headings stay Inter Tight (--fd). */
+@font-face{font-family:"OpenMono";src:url(/fonts/OpenMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"OpenMono";src:url(/fonts/OpenMono-Medium.woff2) format("woff2");font-weight:500 900;font-display:swap}
 /* Shared parts for the four variants. Each variant sets the tokens:
    --bg --ink --mu --line --panel --acc --acc-ink --fd --ft --fm --r --hw */
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -109,7 +112,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---- variant B ---- */
 /* B · «Индекс» — a Swiss index: flat graphite, hairline grid, one big table of issues, the cover follows the cursor */
-:root{color-scheme:dark;--bg:#19191b;--ink:#ECEBE6;--mu:#93928c;--line:#333336;--panel:#212124;--acc:#C6FF34;--acc-ink:#111;--cy:#5CE1F2;--cl:#F0936B;--fd:"Inter Tight",system-ui,sans-serif;--ft:"Inter Tight",system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,monospace;--r:4px;--hw:700;--ls:-.022em;--gut:clamp(16px,3vw,40px)}
+:root{color-scheme:dark;--bg:#19191b;--ink:#ECEBE6;--mu:#93928c;--line:#333336;--panel:#212124;--acc:#C6FF34;--acc-ink:#111;--cy:#5CE1F2;--cl:#F0936B;--fd:"Inter Tight",system-ui,sans-serif;--ft:"OpenMono",ui-monospace,monospace;--fm:"OpenMono",ui-monospace,monospace;--r:4px;--hw:700;--ls:-.022em;--gut:clamp(16px,3vw,40px)}
 body{background:var(--bg)}
 .bg{position:fixed;inset:0;z-index:-1;background:#19191b url(/bg/orbit-h.jpg) center/cover}
 .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
