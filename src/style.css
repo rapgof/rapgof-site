@@ -379,3 +379,8 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 @media(max-width:600px){.top-r .pf-btn{padding:0 10px;margin-right:2px}}
 
 .pf-meta dt{flex:none}.pf-meta dd{text-align:right}
+/* Type colours: Промпт = mustard, Воркфлоу = dusty pink */
+:root{--mu-st:#D2A33A;--ro:#C99098}
+.chip-prompt{background:var(--mu-st);color:#231a05;box-shadow:none}
+.chip-workflow{background:var(--ro);color:#2a1216;box-shadow:none}
+@media(hover:hover) and (pointer:fine){.row:hover .chip-prompt{background:#111;color:var(--mu-st)}.row:hover .chip-workflow{background:#111;color:var(--ro)}}
