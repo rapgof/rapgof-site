@@ -22,6 +22,8 @@ const TABS = { guide: "Гайды", prompt: "Промпты", tut: "Тутори
 const SK = JSON.parse(fs.readFileSync(path.join(ROOT, "content/skills.json"), "utf8"));
 const SKILLS = SK.skills;
 const ALWAYS = ["skill"]; // tabs shown even while empty
+// portfolio: content/portfolio/works.json + media (name.mp4, name-loop.mp4, name.jpg) → /portfolio/
+const PF = JSON.parse(fs.readFileSync(path.join(ROOT, "content/portfolio/works.json"), "utf8")).works;
 
 function parse(file) {
   const raw = fs.readFileSync(file, "utf8");
@@ -99,12 +101,13 @@ const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
 <header class="top"><div class="wrap top-in">
  <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="30" height="30">rapgoff<em>/ библиотека</em></a>
  <p class="top-c lab"><i></i>Обновлено ${ruDate(updated)}</p>
- <nav class="top-r" aria-label="Соцсети"><a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a><a href="${TG}" target="_blank" rel="noopener"><span>Telegram</span>${ICO.ne}</a></nav>
+ <nav class="top-r" aria-label="Меню"><a class="pf-btn" href="/portfolio/">Портфолио</a><a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a><a href="${TG}" target="_blank" rel="noopener"><span>Telegram</span>${ICO.ne}</a></nav>
 </div></header>
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap foot-in">
  <p class="big" aria-hidden="true">rapgoff</p>
  <p class="lab">© ${YEAR} rapgoff</p>
+ <a href="/portfolio/">Портфолио</a>
  <a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a>
  <a href="${TG}" target="_blank" rel="noopener">Написать в Telegram ↗</a>
 </div></footer>
@@ -173,6 +176,11 @@ const home = `
    <img class="buddy" src="/img/point.webp" alt="Лаймовый робот rapgoff показывает налево" width="387" height="420">
   </div>
  </div></section>
+${PF.length ? `
+ <section class="sec pf-home" aria-labelledby="pf-h"><div class="wrap">
+  <div class="sec-h"><h2 id="pf-h">Портфолио<sup>${pad(PF.length)}</sup></h2><p class="pf-sub">Ролики для брендов и экспертов: идея, нейросети, монтаж и звук.</p><a class="btn" href="/portfolio/"><span>Все работы</span>${ICO.ar}</a></div>
+  <div class="pf-strip">${PF.map((w) => `<a class="pf-card" href="/portfolio/#${esc(w.slug)}" style="--ar:${w.ratio}"><span class="pf-media"><video data-loop="/portfolio/${esc(w.slug)}-loop.mp4" poster="/portfolio/${esc(w.slug)}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="pf-cap"><b>${esc(w.client)}</b><small>${esc(w.role)}${w.views ? ` · ${esc(w.views)} просмотров` : ""}</small></span></a>`).join("")}</div>
+ </div></section>` : ""}
 
  <section class="sec" id="cat"><div class="wrap">
   <div class="sec-h"><h2>Индекс<sup id="cnt">${pad(items.length)}</sup></h2><label class="search"><span class="search-i">${ICO.se}</span><input id="q" type="search" placeholder="Найти: видео, Claude, карты…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по материалам"><button class="search-x" id="clr" type="button" aria-label="Очистить поиск" hidden>×</button></label></div>
@@ -196,6 +204,21 @@ ${feat ? `
   <img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy">
  </div></section>`;
 fs.writeFileSync(path.join(OUT, "index.html"), page({ title: "rapgof — гайды и промпты по нейросетям", desc: "Гайды, промпты и туториалы по нейросетям из рилсов @rapgoff: промпты целиком, шаги, ссылки и цены. Бесплатно, без регистрации.", url: "/", body: home }));
+// portfolio page
+{
+  const dir = path.join(OUT, "portfolio");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const w of PF) for (const f of [`${w.slug}.mp4`, `${w.slug}-loop.mp4`, `${w.slug}.jpg`]) fs.copyFileSync(path.join(ROOT, "content/portfolio", f), path.join(dir, f));
+  const work = (w, i) => `<article class="pf-work${w.ratio === "16/9" ? " pf-wide" : ""}" id="${esc(w.slug)}"><div class="pf-player" style="--ar:${w.ratio}"><video src="/portfolio/${esc(w.slug)}.mp4" poster="/portfolio/${esc(w.slug)}.jpg" controls playsinline preload="none"></video></div>
+  <div class="pf-txt"><p class="lab">${pad(i + 1)} · ${esc(w.role)}</p><h2>${esc(w.client)}</h2><p class="pf-t">${esc(w.title)}</p>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}<dl class="pf-meta">${[["Формат", w.format], ["Длина", w.length], w.views ? ["Просмотры", w.views] : null].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></article>`;
+  const body = `<section class="pf-page"><div class="wrap">
+ <a class="back" href="/">← На главную</a>
+ <header class="pf-head" data-enter><p class="lab">Работы на заказ · ${pad(PF.length)}</p><h1>Портфолио</h1><p class="lead">Ролики для брендов и экспертов: от идеи до готового видео: нейросети, монтаж и звук.</p><div class="acts"><a class="btn btn-p" href="${TG}" target="_blank" rel="noopener"><span>Заказать ролик</span>${ICO.ne}</a></div></header>
+ <div class="pf-list">${PF.map(work).join("")}</div>
+ <section class="band pf-band"><div class="band-in"><div style="grid-column:1/span 8"><p>Заказ</p><h2>Нужен такой ролик для твоего бренда? Напиши, обсудим.</h2><a class="btn" href="${TG}" target="_blank" rel="noopener"><span>Написать в Telegram</span>${ICO.ne}</a></div><img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy"></div></section>
+</div></section>`;
+  fs.writeFileSync(path.join(dir, "index.html"), page({ title: "Портфолио — rapgoff", desc: "Ролики, которые rapgoff сделал для брендов и экспертов: нейросети, монтаж и звук.", url: "/portfolio/", body, cls: "page", og: PF[0] ? `/portfolio/${PF[0].slug}.jpg` : "" }));
+}
 fs.writeFileSync(path.join(OUT, "404.html"), page({ title: "Не найдено — rapgof", desc: "", url: "/404", cls: "page", body: `<section class="err"><div class="wrap"><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420"><p class="lab">ошибка 404</p><h1>Такой страницы нет</h1><p>Возможно, материал переехал. Поищи в индексе.</p><a class="btn btn-p" href="/#cat"><span>Открыть индекс</span>${ICO.ar}</a></div></section>` }));
 
 console.log(`built ${items.length} items → docs/`);

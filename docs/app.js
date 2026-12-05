@@ -70,3 +70,15 @@
   if (q0) { st.q = q.value = q0; }
   apply();
 })();
+
+// portfolio loops on the home page: load and play only while visible
+(() => {
+  const vids = [...document.querySelectorAll("video[data-loop]")];
+  if (!vids.length) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.loop; v.play?.().catch(() => {}); } else v.pause();
+  }), { rootMargin: "120px" });
+  vids.forEach((v) => io.observe(v));
+})();
