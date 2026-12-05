@@ -41,6 +41,6 @@ rapgof.com — библиотека промптов, гайдов, воркфл
 Таблица во вкладке Claude Skills строится из content/skills.json: name, repo, url, stars, desc (по-русски, одна фраза). Звёзды обновлять вручную, поле `checked` = дата проверки.
 
 ## Портфолио (с 2026-12-05)
-- Данные: content/portfolio/works.json (slug, client, role, title, desc, format, length, ratio "9/16"|"16/9", views — по желанию).
+- Данные: content/portfolio/works.json (slug, client, role, title, desc, format, length, ratio "9/16"|"16/9"; по желанию views и url на рилс). На главной одна строка без прокрутки, ширина карточек по пропорциям; ниже 1100 px свайп.
 - Медиа рядом: <slug>.mp4 (≈1080p, crf 25, faststart), <slug>-loop.mp4 (6 с без звука, 640p, для полосы на главной), <slug>.jpg (постер).
 - Показ: лаймовая кнопка «Портфолио» в шапке, полоса «Портфолио» над Индексом, страница /portfolio/. Порядок = порядок в works.json.

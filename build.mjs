@@ -178,8 +178,8 @@ const home = `
  </div></section>
 ${PF.length ? `
  <section class="sec pf-home" aria-labelledby="pf-h"><div class="wrap">
-  <div class="sec-h"><h2 id="pf-h">Портфолио<sup>${pad(PF.length)}</sup></h2><p class="pf-sub">Ролики для брендов и экспертов: идея, нейросети, монтаж и звук.</p><a class="btn" href="/portfolio/"><span>Все работы</span>${ICO.ar}</a></div>
-  <div class="pf-strip">${PF.map((w) => `<a class="pf-card" href="/portfolio/#${esc(w.slug)}" style="--ar:${w.ratio}"><span class="pf-media"><video data-loop="/portfolio/${esc(w.slug)}-loop.mp4" poster="/portfolio/${esc(w.slug)}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="pf-cap"><b>${esc(w.client)}</b><small>${esc(w.role)}${w.views ? ` · ${esc(w.views)} просмотров` : ""}</small></span></a>`).join("")}</div>
+  <div class="sec-h"><h2 id="pf-h">Портфолио<sup>${pad(PF.length)}</sup></h2><p class="pf-sub">ИИ-видео для брендов и экспертов: от идеи до готового видео</p><a class="btn" href="/portfolio/"><span>Все работы</span>${ICO.ar}</a></div>
+  <div class="pf-strip">${PF.map((w) => `<a class="pf-card" href="/portfolio/#${esc(w.slug)}" style="--ar:${w.ratio};--g:${(([x, y]) => (x / y).toFixed(4))(w.ratio.split("/").map(Number))}"><span class="pf-media">${w.views ? `<span class="pf-views">${esc(w.views)}</span>` : ""}<video data-loop="/portfolio/${esc(w.slug)}-loop.mp4" poster="/portfolio/${esc(w.slug)}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="pf-cap"><b>${esc(w.client)}</b><small>${esc(w.title)}</small></span></a>`).join("")}</div>
  </div></section>` : ""}
 
  <section class="sec" id="cat"><div class="wrap">
@@ -210,10 +210,10 @@ fs.writeFileSync(path.join(OUT, "index.html"), page({ title: "rapgof — гай�
   fs.mkdirSync(dir, { recursive: true });
   for (const w of PF) for (const f of [`${w.slug}.mp4`, `${w.slug}-loop.mp4`, `${w.slug}.jpg`]) fs.copyFileSync(path.join(ROOT, "content/portfolio", f), path.join(dir, f));
   const work = (w, i) => `<article class="pf-work${w.ratio === "16/9" ? " pf-wide" : ""}" id="${esc(w.slug)}"><div class="pf-player" style="--ar:${w.ratio}"><video src="/portfolio/${esc(w.slug)}.mp4" poster="/portfolio/${esc(w.slug)}.jpg" controls playsinline preload="none"></video></div>
-  <div class="pf-txt"><p class="lab">${pad(i + 1)} · ${esc(w.role)}</p><h2>${esc(w.client)}</h2><p class="pf-t">${esc(w.title)}</p>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}<dl class="pf-meta">${[["Формат", w.format], ["Длина", w.length], w.views ? ["Просмотры", w.views] : null].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></article>`;
+  <div class="pf-txt"><p class="lab">${pad(i + 1)} · ${esc(w.role)}</p><h2>${esc(w.client)}</h2><p class="pf-t">${esc(w.title)}</p>${w.desc ? `<p>${esc(w.desc)}</p>` : ""}<dl class="pf-meta">${[["Формат", w.format], ["Длина", w.length], w.views ? ["Просмотры", w.views] : null].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${w.url ? `<a class="btn pf-ig" href="${esc(w.url)}" target="_blank" rel="noopener"><span>Смотреть в Instagram</span>${ICO.ne}</a>` : ""}</div></article>`;
   const body = `<section class="pf-page"><div class="wrap">
  <a class="back" href="/">← На главную</a>
- <header class="pf-head" data-enter><p class="lab">Работы на заказ · ${pad(PF.length)}</p><h1>Портфолио</h1><p class="lead">Ролики для брендов и экспертов: от идеи до готового видео: нейросети, монтаж и звук.</p><div class="acts"><a class="btn btn-p" href="${TG}" target="_blank" rel="noopener"><span>Заказать ролик</span>${ICO.ne}</a></div></header>
+ <header class="pf-head" data-enter><p class="lab">Работы на заказ · ${pad(PF.length)}</p><h1>Портфолио</h1><p class="lead">ИИ-видео для брендов и экспертов: от идеи до готового видео.</p><div class="acts"><a class="btn btn-p" href="${TG}" target="_blank" rel="noopener"><span>Заказать ролик</span>${ICO.ne}</a></div></header>
  <div class="pf-list">${PF.map(work).join("")}</div>
  <section class="band pf-band"><div class="band-in"><div style="grid-column:1/span 8"><p>Заказ</p><h2>Нужен такой ролик для твоего бренда? Напиши, обсудим.</h2><a class="btn" href="${TG}" target="_blank" rel="noopener"><span>Написать в Telegram</span>${ICO.ne}</a></div><img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy"></div></section>
 </div></section>`;
