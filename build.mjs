@@ -1,7 +1,8 @@
 // rapgof.com builder: content/*.md (frontmatter + markdown) → docs/ (GitHub Pages). Design: «Индекс» (variant B).
 // Frontmatter keys: n, type (guide|prompt|tut|skill|workflow|review), slug, title, desc, tool, tags (comma list),
 // date (YYYY-MM-DD), reel (Instagram URL of the reel/carousel), source (reel|carousel),
-// cover (its cover image in content/files/), pdf (file in content/files/), draft (true = not built).
+// cover (its cover image in content/files/), pdf (file in content/files/), draft (true = not built),
+// publish_at (ISO time; not built before it, the scheduled workflow publishes it).
 // Code blocks become copy boxes; ```prompt blocks are highlighted lime, [brackets] inside them are marked.
 import fs from "node:fs";
 import path from "node:path";
@@ -64,7 +65,7 @@ renderer.code = ({ text, lang }) => {
 renderer.link = ({ href, text }) => `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
 marked.use({ renderer, gfm: true });
 
-const items = fs.readdirSync(path.join(ROOT, "content")).filter((f) => f.endsWith(".md")).map((f) => parse(path.join(ROOT, "content", f))).filter((x) => !x.draft).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.n - a.n);
+const items = fs.readdirSync(path.join(ROOT, "content")).filter((f) => f.endsWith(".md")).map((f) => parse(path.join(ROOT, "content", f))).filter((x) => !x.draft && !(x.publish_at && Date.parse(x.publish_at) > Date.now())).sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.n - a.n);
 
 const url = (it) => `/g/${it.slug}/`;
 const coverUrl = (it) => (it.cover ? `${url(it)}cover${path.extname(it.cover)}` : "");
