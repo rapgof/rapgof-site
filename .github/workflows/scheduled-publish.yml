@@ -1,0 +1,33 @@
+# Publishes issues whose publish_at time has come (content/*.md → build → docs/ → GitHub Pages).
+# Times are UTC. 10.12: 17:40 UTC = 18:40 Belgrade (guide «100 кодов» goes out with its reel at 19:00), 18:05 UTC = backup.
+name: scheduled-publish
+on:
+  schedule:
+    - cron: "40 17 10 12 *"
+    - cron: "5 18 10 12 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: node build.mjs
+      - name: Commit if something new went live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A docs
+          if git diff --cached --name-status | grep -qE '^A\s+docs/g/'; then
+            git -c user.name="rapgof-bot" -c user.email="actions@users.noreply.github.com" commit -m "publish: scheduled issues"
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          else
+            echo "nothing new to publish"
+          fi
