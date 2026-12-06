@@ -170,6 +170,13 @@
    "desc": "Каталог видео-скиллов для Claude с проверкой безопасности каждого."
   },
   {
+   "name": "unslop-anything",
+   "repo": "erkamyaman/unslop-anything",
+   "url": "https://github.com/erkamyaman/unslop-anything",
+   "stars": 3096,
+   "desc": "Находит в сайте или приложении «ИИ-дизайн» по 33 правилам и исправляет его."
+  },
+  {
    "name": "motion-skills",
    "repo": "iart-ai/motion-skills",
    "url": "https://github.com/iart-ai/motion-skills",
