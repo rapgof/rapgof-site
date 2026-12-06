@@ -258,8 +258,6 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
  .tags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--gut));padding-right:var(--gut)}.tag{flex:none}
  .row{grid-template-columns:88px minmax(0,1fr)}
 }
-@media(max-width:400px){.top-r a+a+a{display:none}}
-@media(max-width:360px){.top-r a+a{display:none}}
 
 /* ---- live site additions ---- */
 .chip-workflow,.chip-review{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -393,3 +391,39 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 .recent b{font:700 16px/1.25 var(--fd);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .recent .go{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);transition:background 160ms,border-color 160ms,color 160ms,transform 220ms cubic-bezier(.22,1,.36,1)}.recent .go svg{width:15px;height:15px}
 @media(hover:hover) and (pointer:fine){.recent a:hover .go{background:var(--acc);border-color:var(--acc);color:#111;transform:rotate(-45deg)}.recent a:hover b{color:var(--acc)}}
+
+/* header: the avatar never shrinks; on phones Instagram and Telegram become icons */
+.brand img{flex:none}
+.soc i{display:none}
+.foot a{gap:8px}.foot a svg{width:14px;height:14px;flex:none}
+@media(max-width:600px){
+ .top-in{gap:8px}
+ .brand{gap:8px;font-size:16px}
+ .top-r{align-items:center;gap:2px}
+ .top-r .soc{width:44px;height:44px;padding:0;justify-content:center}
+ .top-r .soc span,.top-r .soc>svg{display:none}
+ .soc i{display:flex}.top-r .soc i svg{width:22px;height:22px}
+}
+@media(max-width:350px){.brand{font-size:0;gap:0}}
+
+/* footer on phones: one list, arrows on the right, copyright last */
+@media(max-width:600px){
+ .foot-in{grid-template-columns:minmax(0,1fr);gap:0}
+ .foot .big{margin-bottom:20px}
+ .foot a{display:flex;justify-content:space-between;min-height:56px;border-top:1px solid var(--line);font-size:14px}
+ .foot a:last-of-type{border-bottom:1px solid var(--line)}
+ .foot a svg{width:18px;height:18px}
+ .foot .lab{order:1;margin-top:20px}
+}
+
+/* portfolio on phones: a swipe carousel, the card in view plays */
+.pf-count{display:none}
+@media(max-width:600px){
+ .pf-strip{gap:12px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding-bottom:4px}
+ .pf-card{flex:0 0 78%;scroll-snap-align:start;scroll-snap-stop:always}
+ .pf-card:last-child{margin-right:var(--gut)}
+ .pf-media{width:100%;height:auto;aspect-ratio:4/5}
+ .pf-media video{object-fit:cover}
+ .pf-count{display:block;margin-top:14px;font:500 13px var(--fm);color:var(--mu);letter-spacing:.05em}
+ .pf-count b{color:var(--acc);font-weight:500}
+}

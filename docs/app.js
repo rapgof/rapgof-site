@@ -79,14 +79,32 @@
   apply();
 })();
 
-// portfolio loops on the home page: load and play only while visible
+// portfolio loops on the home page: load and play only while visible.
+// Phones: the strip is a carousel, only the card in view plays and the counter follows it.
 (() => {
   const vids = [...document.querySelectorAll("video[data-loop]")];
   if (!vids.length) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const play = (v) => { if (!v.src) { v.muted = true; v.playsInline = true; v.src = v.dataset.loop; } v.play?.().catch(() => {}); };
+  const strip = document.querySelector(".pf-strip"), cnt = document.querySelector(".pf-count b");
+  const phone = matchMedia("(max-width: 600px)").matches;
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.loop; v.play?.().catch(() => {}); } else v.pause();
-  }), { rootMargin: "120px" });
+    if (e.isIntersecting) {
+      play(v);
+      if (phone && cnt) cnt.textContent = String(vids.indexOf(v) + 1).padStart(2, "0");
+    } else v.pause();
+  }), phone ? { root: strip, threshold: 0.6 } : { rootMargin: "120px" });
   vids.forEach((v) => io.observe(v));
+  // phones: nothing loads or plays until the strip itself is on screen
+  if (phone && strip) {
+    vids.forEach((v) => io.unobserve(v));
+    let on = false;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !on) { on = true; vids.forEach((v) => io.observe(v)); }
+      else if (!e.isIntersecting && on) { on = false; vids.forEach((v) => { io.unobserve(v); v.pause(); }); }
+    }, { rootMargin: "120px 0px" }).observe(strip);
+  }
+  // iOS Low Power Mode blocks autoplay: the first touch starts the visible loops
+  addEventListener("touchend", () => vids.forEach((v) => { const r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) play(v); }), { once: true, passive: true });
 })();

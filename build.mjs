@@ -54,6 +54,8 @@ const ICO = {
   ne: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   dl: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   cp: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  tg: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11.2l6.2 2.2L18 7.5l-6.8 7.3L17 20z"/></svg>',
   se: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>',
 };
 
@@ -104,15 +106,15 @@ const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
 <header class="top"><div class="wrap top-in">
  <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="30" height="30">rapgoff<em>/ библиотека</em></a>
  <p class="top-c lab">Обновлено ${ruDate(updated)}</p>
- <nav class="top-r" aria-label="Меню"><a class="pf-btn" href="/portfolio/">Портфолио</a><a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a><a href="${TG}" target="_blank" rel="noopener"><span>Telegram</span>${ICO.ne}</a></nav>
+ <nav class="top-r" aria-label="Меню"><a class="pf-btn" href="/portfolio/">Портфолио</a><a class="soc" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram"><span>Instagram</span>${ICO.ne}<i>${ICO.ig}</i></a><a class="soc" href="${TG}" target="_blank" rel="noopener" aria-label="Telegram"><span>Telegram</span>${ICO.ne}<i>${ICO.tg}</i></a></nav>
 </div></header>
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap foot-in">
  <p class="big" aria-hidden="true">rapgoff</p>
  <p class="lab">© ${YEAR} rapgoff</p>
- <a href="/portfolio/">Портфолио</a>
- <a href="${IG}" target="_blank" rel="noopener">Instagram ↗</a>
- <a href="${TG}" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+ <a href="/portfolio/"><span>Портфолио</span>${ICO.ar}</a>
+ <a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a>
+ <a href="${TG}" target="_blank" rel="noopener"><span>Написать в Telegram</span>${ICO.ne}</a>
 </div></footer>
 <div class="toast" role="status"></div>
 <script src="/app.js?v=${V}" defer></script>
@@ -186,6 +188,7 @@ ${PF.length ? `
  <section class="sec pf-home" aria-labelledby="pf-h"><div class="wrap">
   <div class="sec-h"><h2 id="pf-h">Портфолио<sup>${pad(PF.length)}</sup></h2><p class="pf-sub">ИИ-видео для брендов и экспертов: от идеи до готового видео</p><a class="btn" href="/portfolio/"><span>Все работы</span>${ICO.ar}</a></div>
   <div class="pf-strip">${PF_HOME.map((w) => `<a class="pf-card" href="/portfolio/#${esc(w.slug)}" style="--ar:${w.ratio};--g:${(([x, y]) => (x / y).toFixed(4))(w.ratio.split("/").map(Number))}"><span class="pf-media">${w.views ? `<span class="pf-views">${esc(w.views)}</span>` : ""}<video data-loop="/portfolio/${esc(w.slug)}-loop.mp4" poster="/portfolio/${esc(w.slug)}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="pf-cap"><b>${esc(w.client)}</b><small>${esc(w.title)}</small></span></a>`).join("")}</div>
+  <p class="pf-count" aria-hidden="true"><b>01</b> / ${pad(PF_HOME.length)}</p>
  </div></section>` : ""}
 
  <section class="sec" id="cat"><div class="wrap">
