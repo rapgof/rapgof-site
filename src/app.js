@@ -90,10 +90,7 @@
   const phone = matchMedia("(max-width: 600px)").matches;
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
-    if (e.isIntersecting) {
-      play(v);
-      if (phone && cnt) cnt.textContent = String(vids.indexOf(v) + 1).padStart(2, "0");
-    } else v.pause();
+    if (e.isIntersecting) play(v); else v.pause();
   }), phone ? { root: strip, threshold: 0.6 } : { rootMargin: "120px" });
   vids.forEach((v) => io.observe(v));
   // phones: nothing loads or plays until the strip itself is on screen
@@ -104,6 +101,29 @@
       if (e.isIntersecting && !on) { on = true; vids.forEach((v) => io.observe(v)); }
       else if (!e.isIntersecting && on) { on = false; vids.forEach((v) => { io.unobserve(v); v.pause(); }); }
     }, { rootMargin: "120px 0px" }).observe(strip);
+  }
+  // phones: the counter and the playing card follow the scroll position (IntersectionObserver
+  // with the strip as root does not fire reliably in iOS Safari)
+  if (phone && strip) {
+    const cards = [...strip.querySelectorAll(".pf-card")];
+    let cur = -1, raf = 0;
+    const sync = () => {
+      raf = 0;
+      const pad = parseFloat(getComputedStyle(strip).scrollPaddingInlineStart) || 0;
+      const x0 = strip.getBoundingClientRect().left + pad;
+      let best = 0, d = Infinity;
+      cards.forEach((c, i) => { const dd = Math.abs(c.getBoundingClientRect().left - x0); if (dd < d) { d = dd; best = i; } });
+      // last card can't snap to the start: at the scroll end it is the current one
+      if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2) best = cards.length - 1;
+      if (best === cur) return;
+      cur = best;
+      if (cnt) cnt.textContent = String(best + 1).padStart(2, "0");
+      const r = strip.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) cards.forEach((c, i) => { const v = c.querySelector("video[data-loop]"); if (v) i === best ? play(v) : v.pause(); });
+    };
+    strip.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+    // when the strip comes on screen, start the current card
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { cur = -1; sync(); } }, { threshold: 0.3 }).observe(strip);
   }
   // iOS Low Power Mode blocks autoplay: the first touch starts the visible loops
   addEventListener("touchend", () => vids.forEach((v) => { const r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) play(v); }), { once: true, passive: true });
