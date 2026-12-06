@@ -174,7 +174,8 @@
    "repo": "erkamyaman/unslop-anything",
    "url": "https://github.com/erkamyaman/unslop-anything",
    "stars": 3096,
-   "desc": "Находит в сайте или приложении «ИИ-дизайн» по 33 правилам и исправляет его."
+   "desc": "Находит в сайте или приложении «ИИ-дизайн» по 33 правилам и исправляет его.",
+   "added": "2026-12-06"
   },
   {
    "name": "motion-skills",
@@ -196,6 +197,14 @@
    "url": "https://github.com/Vibha-Ramprakash/claude-video-effects",
    "stars": 1344,
    "desc": "56 эффектов для видео с говорящей головой: трекинг лица, слои за головой."
+  },
+  {
+   "name": "mimvox",
+   "repo": "tarpetos/mimvox",
+   "url": "https://github.com/tarpetos/mimvox",
+   "stars": 876,
+   "desc": "Локальная озвучка на 67 языках: клон голоса по 15 секундам, дубляж видео, аудиокниги. Подключается к Claude через MCP.",
+   "added": "2026-12-06"
   },
   {
    "name": "animation-principles",

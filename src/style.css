@@ -384,3 +384,13 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 .chip-prompt{background:var(--mu-st);color:#231a05;box-shadow:none}
 .chip-workflow{background:var(--ro);color:#2a1216;box-shadow:none}
 @media(hover:hover) and (pointer:fine){.row:hover .chip-prompt{background:#111;color:var(--mu-st)}.row:hover .chip-workflow{background:#111;color:var(--ro)}}
+/* Hero «Последнее добавленное»: 3 rows, type chip + title */
+.recent{margin-top:26px;max-width:480px;border:1px solid var(--line);border-radius:6px;background:rgba(25,25,27,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 12px 6px}
+.recent>.lab{color:var(--acc);margin-bottom:6px}
+.recent ul{list-style:none;margin:0;padding:0}
+.recent li+li{border-top:1px solid var(--line)}
+.recent a{display:grid;grid-template-columns:auto minmax(0,1fr) 32px;gap:12px;align-items:center;min-height:48px;padding-block:6px}
+.recent .chip{justify-self:start}
+.recent b{font:700 16px/1.25 var(--fd);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent .go{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);transition:background 160ms,border-color 160ms,color 160ms,transform 220ms cubic-bezier(.22,1,.36,1)}.recent .go svg{width:15px;height:15px}
+@media(hover:hover) and (pointer:fine){.recent a:hover .go{background:var(--acc);border-color:var(--acc);color:#111;transform:rotate(-45deg)}.recent a:hover b{color:var(--acc)}}

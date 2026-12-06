@@ -82,7 +82,7 @@ function cover(it, eager) {
   return `<span class="cov"><span class="pc"><span class="pc-top"><span>@RAPGOFF</span><span>${TYPE[it.type].toUpperCase()} · ${YEAR}</span></span><span class="pc-glyph" aria-hidden="true">${glyph}</span><span class="pc-t">${esc(it.title)}</span><span class="pc-b">${esc(allTags(it).slice(0, 3).join(" · "))}</span></span></span>`;
 }
 const mb = (f) => `${(fs.statSync(f).size / 1048576).toFixed(1).replace(".", ",")} МБ`;
-const updated = items.map((x) => x.date).filter(Boolean).sort().pop();
+const updated = [...items.map((x) => x.date), ...SK.skills.map((k) => k.added)].filter(Boolean).sort().pop();
 
 const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
 <html lang="ru">
@@ -164,7 +164,10 @@ const tabCount = (t) => (t === "skill" ? SKILLS.length : count(t));
 const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(".", ",").replace(/,0$/, "")} тыс.` : String(n));
 const skRow = (k, i) => `<a class="sk" href="${esc(k.url)}" target="_blank" rel="noopener" data-text="${esc((k.name + " " + k.repo + " " + k.desc).toLowerCase())}"><span class="no">${pad(i + 1)}</span><span class="sk-n"><b>${esc(k.name)}</b><small>${esc(k.repo)}</small></span><span class="sk-d">${esc(k.desc)}</span><span class="sk-s" title="${k.stars} звёзд на GitHub">★ ${stars(k.stars)}</span><span class="go">${ICO.ne}</span></a>`;
 const tags = [...new Set(items.flatMap(allTags))];
-const latest = items.find((x) => x.date === items[0]?.date && x.type === "guide") || items[0];
+// «Последнее добавленное»: issues by date + skills that carry "added"; same day: skills first, lower in skills.json = added later
+const recent = [...SKILLS.map((k, i) => k.added && { date: k.added, type: "skill", title: k.name, href: k.url, ext: true, seq: i }).filter(Boolean),
+  ...items.map((x) => ({ date: x.date || "", type: x.type, title: x.title, href: url(x), ext: false, seq: -x.n }))]
+  .sort((a, b) => b.date.localeCompare(a.date) || (b.ext - a.ext) || (b.seq - a.seq)).slice(0, 3);
 const guides = items.filter((x) => x.type === "guide");
 const feat = items.find((x) => x.feature) || [...guides].sort((a, b) => b.body.length - a.body.length)[0];
 const pdfs = items.filter((x) => x.pdf).length;
@@ -174,7 +177,7 @@ const home = `
   <div class="hero-row lab"><span>(01) Гайды · промпты · туториалы</span><span>Из рилсов @rapgoff</span></div>
   <h1>Гайды и промпты <span>по нейросетям</span></h1>
   <div class="hero-b gz">
-   <div style="grid-column:1/span 5"><p class="lead">Всё из рилсов полностью: промпты целиком, шаги, ссылки и цены. ${pdfs ? "Читай на сайте или скачивай PDF." : "Всё бесплатно и без регистрации."}</p>${latest ? `<a class="latest" href="${url(latest)}">${cover(latest, true)}<span><span class="lab">Из последнего рилса · ${ruDate(latest.date)}</span><b>${esc(latest.title)}</b></span><span class="go">${ICO.ar}</span></a>` : ""}</div>
+   <div style="grid-column:1/span 5"><p class="lead">Всё из рилсов полностью: промпты целиком, шаги, ссылки и цены. ${pdfs ? "Читай на сайте или скачивай PDF." : "Всё бесплатно и без регистрации."}</p><div class="recent"><p class="lab">Последнее добавленное</p><ul>${recent.map((r) => `<li><a href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}><span class="chip chip-${r.type}">${TYPE[r.type]}</span><b>${esc(r.title)}</b><span class="go">${r.ext ? ICO.ne : ICO.ar}</span></a></li>`).join("")}</ul></div></div>
    <dl class="stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
    <img class="buddy" src="/img/point.webp" alt="Лаймовый робот rapgoff показывает налево" width="387" height="420">
   </div>
@@ -191,7 +194,7 @@ ${PF.length ? `
   <div class="tbl"><div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="to"></i><i></i><i></i></div>
   <div class="thead lab" aria-hidden="true"><span>№</span><span></span><span>Материал</span><span>Тип</span><span class="to">Инструменты</span><span>Дата</span><span></span></div>
   <div id="list">${items.map(row).join("")}</div>
-  <div class="skills" id="skills" hidden><p class="sk-note lab">Скиллы, на которых я делаю рилсы. Звёзды GitHub на ${ruDate(SK.checked)}</p><div class="sk-head lab" aria-hidden="true"><span>№</span><span>Скилл</span><span>Что делает</span><span>GitHub</span><span></span></div>${SKILLS.map(skRow).join("")}</div>
+  <div class="skills" id="skills" hidden><p class="sk-note lab">Библиотека Claude Skills. Звёзды GitHub на ${ruDate(SK.checked)}</p><div class="sk-head lab" aria-hidden="true"><span>№</span><span>Скилл</span><span>Что делает</span><span>GitHub</span><span></span></div>${SKILLS.map(skRow).join("")}</div>
   <div class="empty list-empty" id="empty" hidden><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420" loading="lazy"><p class="empty-h" id="empty-h">Ничего не нашлось</p><p class="empty-p" id="empty-p">Попробуй другое слово или сбрось фильтры.</p><button class="btn" type="button" data-reset>Сбросить фильтры</button></div></div>
  </div></section>
 ${feat ? `
