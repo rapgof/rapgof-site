@@ -103,7 +103,7 @@ const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
 <div class="bg" aria-hidden="true"><video id="bgv" muted loop playsinline autoplay preload="metadata"></video></div>
 <header class="top"><div class="wrap top-in">
  <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="30" height="30">rapgoff<em>/ библиотека</em></a>
- <p class="top-c lab"><i></i>Обновлено ${ruDate(updated)}</p>
+ <p class="top-c lab">Обновлено ${ruDate(updated)}</p>
  <nav class="top-r" aria-label="Меню"><a class="pf-btn" href="/portfolio/">Портфолио</a><a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a><a href="${TG}" target="_blank" rel="noopener"><span>Telegram</span>${ICO.ne}</a></nav>
 </div></header>
 <main id="main">${body}</main>

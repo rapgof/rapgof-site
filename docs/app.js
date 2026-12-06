@@ -59,15 +59,23 @@
     eh.textContent = soon ? "Скиллы скоро" : "Ничего не нашлось";
     ep.textContent = soon ? "Здесь будут скиллы для Claude: ставишь один раз и вызываешь командой." : "Попробуй другое слово или сбрось фильтры.";
     empty.hidden = shown > 0;
-    const u = new URL(location); st.q.trim() ? u.searchParams.set("q", st.q.trim()) : u.searchParams.delete("q"); history.replaceState(null, "", u);
+    // filters live in the URL, so a filtered index can be shared and survives Back
+    const u = new URL(location), sp = u.searchParams;
+    st.q.trim() ? sp.set("q", st.q.trim()) : sp.delete("q");
+    st.type !== "all" ? sp.set("t", st.type) : sp.delete("t");
+    st.tag ? sp.set("tag", st.tag) : sp.delete("tag");
+    history.replaceState(null, "", u);
   }
   q.addEventListener("input", () => { st.q = q.value; apply(); });
   clr.addEventListener("click", () => { st.q = q.value = ""; apply(); q.focus(); });
   segs.forEach((b) => b.addEventListener("click", () => { st.type = b.dataset.t; apply(); }));
   tags.forEach((b) => b.addEventListener("click", () => { st.tag = st.tag === b.dataset.g ? null : b.dataset.g; apply(); }));
   document.addEventListener("click", (e) => { if (e.target.closest("[data-reset]")) { Object.assign(st, { type: "all", tag: null, q: "" }); q.value = ""; apply(); } });
-  const q0 = new URL(location).searchParams.get("q");
+  const sp0 = new URL(location).searchParams;
+  const q0 = sp0.get("q"), t0 = sp0.get("t"), g0 = sp0.get("tag");
   if (q0) { st.q = q.value = q0; }
+  if (t0 && segs.some((b) => b.dataset.t === t0)) st.type = t0;
+  if (g0 && tags.some((b) => b.dataset.g === g0)) st.tag = g0;
   apply();
 })();
 
