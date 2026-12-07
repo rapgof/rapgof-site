@@ -6,8 +6,8 @@ title: "100 кодов для крутых фото в ChatGPT"
 desc: Пишешь короткий код со слэшем к своему фото, и ChatGPT переснимает тебя как фотограф: ракурс, свет, жанр кино, поза, движение. 100 кодов по категориям, шаблон промпта и советы.
 tool: ChatGPT
 tags: фото, ChatGPT, промпты
-date: 2026-12-10
-publish_at: 2026-12-10T18:30:00+01:00
+date: 2026-12-13
+publish_at: 2026-12-13T18:30:00+01:00
 source: reel
 cover: kody-chatgpt.jpg
 pdf: kody-chatgpt-guide.pdf

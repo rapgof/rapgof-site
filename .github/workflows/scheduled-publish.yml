@@ -1,10 +1,10 @@
 # Publishes issues whose publish_at time has come (content/*.md → build → docs/ → GitHub Pages).
-# Times are UTC. 10.12: 17:40 UTC = 18:40 Belgrade (guide «100 кодов» goes out with its reel at 19:00), 18:05 UTC = backup.
+# Times are UTC. 13.12: 17:40 UTC = 18:40 Belgrade (guide «100 кодов» goes out with its reel at 19:00), 18:05 UTC = backup.
 name: scheduled-publish
 on:
   schedule:
-    - cron: "40 17 10 12 *"
-    - cron: "5 18 10 12 *"
+    - cron: "40 17 13 12 *"
+    - cron: "5 18 13 12 *"
   workflow_dispatch:
 permissions:
   contents: write
