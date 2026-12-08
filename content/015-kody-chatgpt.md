@@ -7,7 +7,7 @@ desc: Пишешь короткий код со слэшем к своему ф�
 tool: ChatGPT
 tags: фото, ChatGPT, промпты
 date: 2026-12-13
-publish_at: 2026-12-13T17:30:00+01:00
+publish_at: 2026-12-13T17:00:00+01:00
 source: reel
 cover: kody-chatgpt.jpg
 pdf: kody-chatgpt-guide.pdf
