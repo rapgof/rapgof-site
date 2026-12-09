@@ -1,8 +1,14 @@
 # Publishes issues whose publish_at time has come (content/*.md → build → docs/ → GitHub Pages).
-# Times are UTC. 13.12: 16:00 UTC = 17:00 Belgrade (guide «100 кодов» goes out an hour before its reel at 18:00), 16:20 UTC = backup.
+# Times are UTC. 10.12 11:00 UTC = 12:00 Belgrade: Paparazzi shop page goes live (+ backups); 12.12 11:00 UTC: launch price ends.
+# 13.12: 16:00 UTC = 17:00 Belgrade (guide «100 кодов» goes out an hour before its reel at 18:00), 16:20 UTC = backup.
 name: scheduled-publish
 on:
   schedule:
+    - cron: "0 11 10 12 *"
+    - cron: "10 11 10 12 *"
+    - cron: "30 11 10 12 *"
+    - cron: "0 11 12 12 *"
+    - cron: "20 11 12 12 *"
     - cron: "0 16 13 12 *"
     - cron: "20 16 13 12 *"
   workflow_dispatch:
@@ -24,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -A docs
-          if git diff --cached --name-status | grep -qE '^A\s+docs/g/'; then
+          if git diff --cached --name-status | grep -qE '^A\s+docs/g/' || ! git diff --cached --quiet -- docs/.state; then
             git -c user.name="rapgof-bot" -c user.email="actions@users.noreply.github.com" commit -m "publish: scheduled issues"
             git push
             gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

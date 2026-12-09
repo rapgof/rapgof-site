@@ -26,6 +26,9 @@ const ALWAYS = ["skill"]; // tabs shown even while empty
 // portfolio: content/portfolio/works.json + media (name.mp4, name-loop.mp4, name.jpg) → /portfolio/
 const PFJ = JSON.parse(fs.readFileSync(path.join(ROOT, "content/portfolio/works.json"), "utf8"));
 const PF = PFJ.works;
+// shop pages: live at launch_at (or live:true)
+const SHOP = fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, "content/shop", f), "utf8")))
+  .map((P) => ({ ...P, live: P.live || (P.launch_at ? Date.parse(P.launch_at) <= Date.now() : false) }));
 const PF_HOME = (PFJ.home || PF.map((w) => w.slug)).map((s) => PF.find((w) => w.slug === s)).filter(Boolean); // home strip: one row, order set by hand
 
 function parse(file) {
@@ -184,6 +187,8 @@ const home = `
    <img class="buddy" src="/img/point.webp" alt="Лаймовый робот rapgoff показывает налево" width="387" height="420">
   </div>
  </div></section>
+${SHOP.filter((P) => P.live).map((P) => { const promo = P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now(); return `
+ <section class="sec shop-home"><div class="wrap"><a class="shop-card" href="/${esc(P.slug)}/"><img src="/${esc(P.slug)}/${esc(P.cover)}" alt="" loading="lazy"><span class="shop-card-t"><span class="lab">Новое · скилл + гайд</span><b>${esc(P.title)}</b><span>${esc(P.lead)}</span><span class="btn btn-p"><span>Подробнее · ${esc(promo ? P.launch_price : P.price)}</span>${ICO.ar}</span></span></a></div></section>`; }).join("")}
 ${PF.length ? `
  <section class="sec pf-home" aria-labelledby="pf-h"><div class="wrap">
   <div class="sec-h"><h2 id="pf-h">Портфолио<sup>${pad(PF.length)}</sup></h2><p class="pf-sub">ИИ-видео для брендов и экспертов: от идеи до готового видео</p><a class="btn" href="/portfolio/"><span>Все работы</span>${ICO.ar}</a></div>
@@ -229,8 +234,7 @@ fs.writeFileSync(path.join(OUT, "index.html"), page({ title: "rapgof — гай�
   fs.writeFileSync(path.join(dir, "index.html"), page({ title: "Портфолио — rapgoff", desc: "Ролики, которые rapgoff сделал для брендов и экспертов: нейросети, монтаж и звук.", url: "/portfolio/", body, cls: "page", og: PF[0] ? `/portfolio/${PF[0].slug}.jpg` : "" }));
 }
 // shop: content/shop/<slug>.json + content/shop/<slug>/ pictures → /<slug>/. live:false = preview only (noindex, unlinked, no buy link)
-for (const f of fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.endsWith(".json"))) {
-  const P = JSON.parse(fs.readFileSync(path.join(ROOT, "content/shop", f), "utf8"));
+for (const P of SHOP) {
   const dir = path.join(OUT, P.slug);
   fs.cpSync(path.join(ROOT, "content/shop", P.slug), dir, { recursive: true });
   const img = (n) => `/${P.slug}/${n}`;
@@ -257,4 +261,5 @@ for (const f of fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.
 }
 fs.writeFileSync(path.join(OUT, "404.html"), page({ title: "Не найдено — rapgof", desc: "", url: "/404", cls: "page", body: `<section class="err"><div class="wrap"><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420"><p class="lab">ошибка 404</p><h1>Такой страницы нет</h1><p>Возможно, материал переехал. Поищи в индексе.</p><a class="btn btn-p" href="/#cat"><span>Открыть индекс</span>${ICO.ar}</a></div></section>` }));
 
+fs.writeFileSync(path.join(OUT, ".state"), JSON.stringify({ items: items.map((x) => x.slug), shop: SHOP.map((P) => [P.slug, P.live, !!(P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now())]) }) + "\n");
 console.log(`built ${items.length} items → docs/`);

@@ -460,3 +460,11 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 @media(max-width:900px){.shop-txt,.shop-cov{grid-column:1/-1}.shop-cov{justify-self:start}.shop-cov img{height:auto;width:100%;max-width:420px}.shop-in,.shop-faq{grid-template-columns:1fr}.shop-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .shop-band .btn-p{background:#141414;border-color:#141414;color:var(--acc)}.shop-band .btn-p.is-off{opacity:.8}
 .shop-promo{margin-top:16px;font-size:16px;color:#c8c7c1}.shop-promo b{color:var(--acc)}.shop-band .shop-promo{color:#141414}
+.shop-home{padding-bottom:0}
+.shop-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:20px;background:rgba(20,20,20,.6)}
+.shop-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:6px}
+.shop-card-t{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.shop-card-t b{font:800 clamp(30px,3.6vw,56px)/1 var(--fd);letter-spacing:-.03em}
+.shop-card-t>span:not(.lab):not(.btn){color:#c8c7c1;max-width:52ch}
+.shop-card .lab{color:var(--acc)}
+@media(max-width:800px){.shop-card{grid-template-columns:1fr}}

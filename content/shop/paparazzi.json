@@ -1,5 +1,5 @@
 {
-  "_note": "Product page /paparazzi/. live:false = page is built for preview only: noindex, not linked from the site, buy button shows «Оплата скоро». Before launch: set price, buy (lava.top product link) and live:true. launch_price applies while now < launch_until (ISO, Belgrade time, set it on launch day = launch + 48 h); the page must be rebuilt after that moment, and the lava.top product price changed to 2 990 at the same time.",
+  "_note": "Product page /paparazzi/. Goes live at launch_at (or when live:true): indexable, linked from the home page, buy button on. Before that: noindex, unlinked, «Оплата скоро». launch_price shows until launch_until; change the lava.top price to 2 990 at the same moment. The scheduled workflow rebuilds at both times (cron in UTC).",
   "live": false,
   "slug": "paparazzi",
   "price": "2 990 ₽",
@@ -105,5 +105,6 @@
     ]
   ],
   "launch_price": "2 490 ₽",
-  "launch_until": ""
+  "launch_until": "2026-12-12T12:00:00+01:00",
+  "launch_at": "2026-12-10T12:00:00+01:00"
 }
