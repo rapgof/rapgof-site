@@ -234,20 +234,24 @@ for (const f of fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.
   const dir = path.join(OUT, P.slug);
   fs.cpSync(path.join(ROOT, "content/shop", P.slug), dir, { recursive: true });
   const img = (n) => `/${P.slug}/${n}`;
+  const promo = P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now();
+  const price = promo ? P.launch_price : P.price;
+  const until = promo ? new Date(P.launch_until).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }) : "";
   const buy = P.live && P.buy
-    ? `<a class="btn btn-p shop-buy" href="${esc(P.buy)}" target="_blank" rel="noopener"><span>Купить${P.price ? " · " + esc(P.price) : ""}</span>${ICO.ar}</a>`
-    : `<span class="btn btn-p shop-buy is-off" aria-disabled="true"><span>Оплата скоро${P.price ? " · " + esc(P.price) : ""}</span></span>`;
+    ? `<a class="btn btn-p shop-buy" href="${esc(P.buy)}" target="_blank" rel="noopener"><span>Купить${price ? " · " + esc(price) : ""}</span>${ICO.ar}</a>`
+    : `<span class="btn btn-p shop-buy is-off" aria-disabled="true"><span>Оплата скоро${price ? " · " + esc(price) : ""}</span></span>`;
+  const promoNote = promo ? `<p class="shop-promo"><b>Цена запуска ${esc(P.launch_price)}</b> до ${esc(until)}, потом ${esc(P.price)}</p>` : "";
   const body = `<section class="shop"><div class="wrap">
  <a class="back" href="/">← На главную</a>
  <header class="shop-hero" data-enter><div class="shop-txt"><p class="lab">Скилл + гайд · ${YEAR}</p><h1>${esc(P.title)}</h1><p class="lead">${esc(P.lead)}</p>
-  <div class="acts">${buy}</div><p class="shop-note lab">${esc(P.price_note)}</p></div>
+  <div class="acts">${buy}</div>${promoNote}<p class="shop-note lab">${esc(P.price_note)}</p></div>
   <div class="shop-cov"><img src="${img(P.cover)}" alt="Никола Тесла в шоуруме Tesla, кадр из портфолио" width="1536" height="2048" fetchpriority="high"></div></header>
  <section class="shop-sec"><div class="sec-h"><h2>Что внутри</h2></div><ol class="shop-in">${P.inside.map(([h, t], i) => `<li><b>${pad(i + 1)}</b><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("")}</ol></section>
  <section class="shop-sec"><div class="sec-h"><h2>Кадры из портфолио<sup>${pad(P.gallery.length)}</sup></h2></div><div class="shop-gal">${P.gallery.map(([n, a]) => `<figure><img src="${img(n)}" alt="${esc(a)}" loading="lazy" decoding="async"><figcaption>${esc(a)}</figcaption></figure>`).join("")}</div></section>
  <section class="shop-sec"><div class="sec-h"><h2>Как это работает</h2></div><ol class="shop-in">${P.steps.map(([h, t], i) => `<li><b>${pad(i + 1)}</b><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("")}</ol>
   <div class="shop-ba"><figure><img src="${img("before.jpg")}" alt="Кадр до команды film" loading="lazy"><figcaption>До film</figcaption></figure><figure><img src="${img("after.jpg")}" alt="Тот же кадр после команды film" loading="lazy"><figcaption>После film</figcaption></figure></div></section>
  <section class="shop-sec"><div class="sec-h"><h2>Вопросы</h2></div><dl class="shop-faq">${P.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl></section>
- <section class="band shop-band"><div class="band-in"><div style="grid-column:1/span 8"><p>${esc(P.title)}</p><h2>Гайд, скилл и 5 портфолио одним архивом.</h2><div class="acts">${buy}</div></div><img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy"></div></section>
+ <section class="band shop-band"><div class="band-in"><div style="grid-column:1/span 8"><p>${esc(P.title)}</p><h2>Гайд, скилл и 5 портфолио одним архивом.</h2><div class="acts">${buy}</div>${promo ? `<p class="shop-promo">До ${esc(until)}, потом ${esc(P.price)}</p>` : ""}</div><img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy"></div></section>
 </div></section>`;
   fs.writeFileSync(path.join(dir, "index.html"), page({ title: `${P.title} — rapgoff`, desc: P.lead, url: `/${P.slug}/`, body, cls: "page", og: img(P.cover), robots: P.live ? "" : "noindex, nofollow" }));
 }

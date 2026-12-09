@@ -459,3 +459,4 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 .shop-band .acts{margin-top:24px}
 @media(max-width:900px){.shop-txt,.shop-cov{grid-column:1/-1}.shop-cov{justify-self:start}.shop-cov img{height:auto;width:100%;max-width:420px}.shop-in,.shop-faq{grid-template-columns:1fr}.shop-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .shop-band .btn-p{background:#141414;border-color:#141414;color:var(--acc)}.shop-band .btn-p.is-off{opacity:.8}
+.shop-promo{margin-top:16px;font-size:16px;color:#c8c7c1}.shop-promo b{color:var(--acc)}.shop-band .shop-promo{color:#141414}
