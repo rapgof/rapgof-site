@@ -86,13 +86,13 @@ function cover(it, eager) {
 const mb = (f) => `${(fs.statSync(f).size / 1048576).toFixed(1).replace(".", ",")} МБ`;
 const updated = [...items.map((x) => x.date), ...SK.skills.map((k) => k.added)].filter(Boolean).sort().pop();
 
-const page = ({ title, desc, url: u, body, cls = "", og }) => `<!doctype html>
+const page = ({ title, desc, url: u, body, cls = "", og, robots }) => `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${robots ? `<meta name="robots" content="${robots}">` : ""}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://rapgof.com${u}"><meta property="og:image" content="https://rapgof.com${og || "/img/avatar.jpg"}">
 <meta name="theme-color" content="#19191b">
 <link rel="icon" href="/img/avatar.jpg">
@@ -227,6 +227,29 @@ fs.writeFileSync(path.join(OUT, "index.html"), page({ title: "rapgof — гай�
  <section class="band pf-band"><div class="band-in"><div style="grid-column:1/span 8"><p>Заказ</p><h2>Нужен такой ролик для твоего бренда? Напиши, обсудим.</h2><a class="btn" href="${TG}" target="_blank" rel="noopener"><span>Написать в Telegram</span>${ICO.ne}</a></div><img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy"></div></section>
 </div></section>`;
   fs.writeFileSync(path.join(dir, "index.html"), page({ title: "Портфолио — rapgoff", desc: "Ролики, которые rapgoff сделал для брендов и экспертов: нейросети, монтаж и звук.", url: "/portfolio/", body, cls: "page", og: PF[0] ? `/portfolio/${PF[0].slug}.jpg` : "" }));
+}
+// shop: content/shop/<slug>.json + content/shop/<slug>/ pictures → /<slug>/. live:false = preview only (noindex, unlinked, no buy link)
+for (const f of fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.endsWith(".json"))) {
+  const P = JSON.parse(fs.readFileSync(path.join(ROOT, "content/shop", f), "utf8"));
+  const dir = path.join(OUT, P.slug);
+  fs.cpSync(path.join(ROOT, "content/shop", P.slug), dir, { recursive: true });
+  const img = (n) => `/${P.slug}/${n}`;
+  const buy = P.live && P.buy
+    ? `<a class="btn btn-p shop-buy" href="${esc(P.buy)}" target="_blank" rel="noopener"><span>Купить${P.price ? " · " + esc(P.price) : ""}</span>${ICO.ar}</a>`
+    : `<span class="btn btn-p shop-buy is-off" aria-disabled="true"><span>Оплата скоро${P.price ? " · " + esc(P.price) : ""}</span></span>`;
+  const body = `<section class="shop"><div class="wrap">
+ <a class="back" href="/">← На главную</a>
+ <header class="shop-hero" data-enter><div class="shop-txt"><p class="lab">Скилл + гайд · ${YEAR}</p><h1>${esc(P.title)}</h1><p class="lead">${esc(P.lead)}</p>
+  <div class="acts">${buy}</div><p class="shop-note lab">${esc(P.price_note)}</p></div>
+  <div class="shop-cov"><img src="${img(P.cover)}" alt="Никола Тесла в шоуруме Tesla, кадр из портфолио" width="1536" height="2048" fetchpriority="high"></div></header>
+ <section class="shop-sec"><div class="sec-h"><h2>Что внутри</h2></div><ol class="shop-in">${P.inside.map(([h, t], i) => `<li><b>${pad(i + 1)}</b><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("")}</ol></section>
+ <section class="shop-sec"><div class="sec-h"><h2>Кадры из портфолио<sup>${pad(P.gallery.length)}</sup></h2></div><div class="shop-gal">${P.gallery.map(([n, a]) => `<figure><img src="${img(n)}" alt="${esc(a)}" loading="lazy" decoding="async"><figcaption>${esc(a)}</figcaption></figure>`).join("")}</div></section>
+ <section class="shop-sec"><div class="sec-h"><h2>Как это работает</h2></div><ol class="shop-in">${P.steps.map(([h, t], i) => `<li><b>${pad(i + 1)}</b><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("")}</ol>
+  <div class="shop-ba"><figure><img src="${img("before.jpg")}" alt="Кадр до команды film" loading="lazy"><figcaption>До film</figcaption></figure><figure><img src="${img("after.jpg")}" alt="Тот же кадр после команды film" loading="lazy"><figcaption>После film</figcaption></figure></div></section>
+ <section class="shop-sec"><div class="sec-h"><h2>Вопросы</h2></div><dl class="shop-faq">${P.faq.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl></section>
+ <section class="band shop-band"><div class="band-in"><div style="grid-column:1/span 8"><p>${esc(P.title)}</p><h2>Гайд, скилл и 5 портфолио одним архивом.</h2><div class="acts">${buy}</div></div><img src="/img/listen.webp" alt="Робот rapgoff слушает в наушниках" width="355" height="420" loading="lazy"></div></section>
+</div></section>`;
+  fs.writeFileSync(path.join(dir, "index.html"), page({ title: `${P.title} — rapgoff`, desc: P.lead, url: `/${P.slug}/`, body, cls: "page", og: img(P.cover), robots: P.live ? "" : "noindex, nofollow" }));
 }
 fs.writeFileSync(path.join(OUT, "404.html"), page({ title: "Не найдено — rapgof", desc: "", url: "/404", cls: "page", body: `<section class="err"><div class="wrap"><img src="/img/wave.webp" alt="Робот rapgoff машет лапой" width="381" height="420"><p class="lab">ошибка 404</p><h1>Такой страницы нет</h1><p>Возможно, материал переехал. Поищи в индексе.</p><a class="btn btn-p" href="/#cat"><span>Открыть индекс</span>${ICO.ar}</a></div></section>` }));
 
