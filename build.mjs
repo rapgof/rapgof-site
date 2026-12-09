@@ -29,6 +29,7 @@ const PF = PFJ.works;
 // shop pages: live at launch_at (or live:true)
 const SHOP = fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, "content/shop", f), "utf8")))
   .map((P) => ({ ...P, live: P.live || (P.launch_at ? Date.parse(P.launch_at) <= Date.now() : false) }));
+const SHOP_LIVE = SHOP.filter((P) => P.live);
 const PF_HOME = (PFJ.home || PF.map((w) => w.slug)).map((s) => PF.find((w) => w.slug === s)).filter(Boolean); // home strip: one row, order set by hand
 
 function parse(file) {
@@ -109,12 +110,13 @@ const page = ({ title, desc, url: u, body, cls = "", og, robots }) => `<!doctype
 <header class="top"><div class="wrap top-in">
  <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="30" height="30">rapgoff<em>/ библиотека</em></a>
  <p class="top-c lab">Обновлено ${ruDate(updated)}</p>
- <nav class="top-r" aria-label="Меню"><a class="pf-btn" href="/portfolio/">Портфолио</a><a class="soc" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram"><span>Instagram</span>${ICO.ne}<i>${ICO.ig}</i></a><a class="soc" href="${TG}" target="_blank" rel="noopener" aria-label="Telegram"><span>Telegram</span>${ICO.ne}<i>${ICO.tg}</i></a></nav>
+ <nav class="top-r" aria-label="Меню">${SHOP_LIVE.map((P) => `<a class="shop-btn" href="/${esc(P.slug)}/">Скилл-пак</a>`).join("")}<a class="pf-btn" href="/portfolio/">Портфолио</a><a class="soc" href="${IG}" target="_blank" rel="noopener" aria-label="Instagram"><span>Instagram</span>${ICO.ne}<i>${ICO.ig}</i></a><a class="soc" href="${TG}" target="_blank" rel="noopener" aria-label="Telegram"><span>Telegram</span>${ICO.ne}<i>${ICO.tg}</i></a></nav>
 </div></header>
 <main id="main">${body}</main>
 <footer class="foot"><div class="wrap foot-in">
  <p class="big" aria-hidden="true">rapgoff</p>
  <p class="lab">© ${YEAR} rapgoff</p>
+ ${SHOP_LIVE.map((P) => `<a href="/${esc(P.slug)}/"><span>${esc(P.title)}</span>${ICO.ar}</a>`).join("")}
  <a href="/portfolio/"><span>Портфолио</span>${ICO.ar}</a>
  <a href="${IG}" target="_blank" rel="noopener"><span>Instagram</span>${ICO.ne}</a>
  <a href="${TG}" target="_blank" rel="noopener"><span>Написать в Telegram</span>${ICO.ne}</a>
@@ -178,6 +180,13 @@ const feat = items.find((x) => x.feature) || [...guides].sort((a, b) => b.body.l
 const pdfs = items.filter((x) => x.pdf).length;
 const stats = [["Материалов", pad(items.length)], pdfs ? ["PDF-гайдов", pad(pdfs)] : ["Гайдов", pad(guides.length)], ["Цена", "БЕСПЛАТНО"], ["Регистрация", "не нужна"]];
 const home = `
+${SHOP_LIVE.map((P) => { const promo = P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now(); return `
+ <section class="promo" aria-labelledby="promo-h"><div class="wrap promo-in" data-enter>
+  <div class="promo-txt"><p class="lab"><span class="chip">Новое</span> Скилл + гайд · ${YEAR}</p><h2 id="promo-h">${esc(P.title)}</h2><p class="lead">${esc(P.lead)}</p>
+   <div class="acts"><a class="btn btn-p promo-buy" href="/${esc(P.slug)}/"><span>Смотреть пакет · ${esc(promo ? P.launch_price : P.price)}</span>${ICO.ar}</a></div>
+   ${promo ? `<p class="promo-note lab">Цена запуска до ${esc(new Date(P.launch_until).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }))}, потом ${esc(P.price)}</p>` : ""}</div>
+  <a class="promo-wall" href="/${esc(P.slug)}/" aria-hidden="true" tabindex="-1">${(P.promo_wall || P.gallery.slice(0, 6).map(([n]) => n)).map((n) => `<img src="/${esc(P.slug)}/${esc(n)}" alt="" decoding="async">`).join("")}</a>
+ </div></section>`; }).join("")}
  <section class="hero"><div class="wrap" style="display:flex;flex-direction:column;flex:1" data-enter>
   <div class="hero-row lab"><span>(01) Гайды · промпты · туториалы</span><span>Из рилсов @rapgoff</span></div>
   <h1>Гайды и промпты <span>по нейросетям</span></h1>
@@ -187,8 +196,6 @@ const home = `
    <img class="buddy" src="/img/point.webp" alt="Лаймовый робот rapgoff показывает налево" width="387" height="420">
   </div>
  </div></section>
-${SHOP.filter((P) => P.live).map((P) => { const promo = P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now(); return `
- <section class="sec shop-home"><div class="wrap"><a class="shop-card" href="/${esc(P.slug)}/"><img src="/${esc(P.slug)}/${esc(P.cover)}" alt="" loading="lazy"><span class="shop-card-t"><span class="lab">Новое · скилл + гайд</span><b>${esc(P.title)}</b><span>${esc(P.lead)}</span><span class="btn btn-p"><span>Подробнее · ${esc(promo ? P.launch_price : P.price)}</span>${ICO.ar}</span></span></a></div></section>`; }).join("")}
 ${PF.length ? `
  <section class="sec pf-home" aria-labelledby="pf-h"><div class="wrap">
   <div class="sec-h"><h2 id="pf-h">Портфолио<sup>${pad(PF.length)}</sup></h2><p class="pf-sub">ИИ-видео для брендов и экспертов: от идеи до готового видео</p><a class="btn" href="/portfolio/"><span>Все работы</span>${ICO.ar}</a></div>

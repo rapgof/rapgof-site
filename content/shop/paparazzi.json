@@ -106,5 +106,13 @@
   ],
   "launch_price": "2 490 ₽",
   "launch_until": "2026-12-12T12:00:00+01:00",
-  "launch_at": "2026-12-10T12:00:00+01:00"
+  "launch_at": "2026-12-10T12:00:00+01:00",
+  "promo_wall": [
+    "t02.jpg",
+    "g14.jpg",
+    "pushkin.jpg",
+    "t07.jpg",
+    "g04.jpg",
+    "s02.jpg"
+  ]
 }
