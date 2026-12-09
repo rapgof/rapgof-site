@@ -427,3 +427,36 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
  .pf-count{display:block;margin-top:14px;font:500 13px var(--fm);color:var(--mu);letter-spacing:.05em}
  .pf-count b{color:var(--acc);font-weight:500}
 }
+
+/* shop page /paparazzi/ */
+.shop{padding-block:28px 0}
+.shop-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;padding-block:32px 64px;border-bottom:1px solid var(--line)}
+.shop-txt{grid-column:1/span 7}
+.shop-txt h1{font:800 clamp(44px,7vw,112px)/.98 var(--fd);letter-spacing:-.035em;margin:12px 0 24px}
+.shop-txt .lead{max-width:50ch;color:#c8c7c1;font-size:clamp(17px,1.4vw,20px)}
+.shop-txt .acts{margin-top:32px}
+.shop-note{margin-top:14px}
+.shop-buy{min-height:56px;padding:0 28px;font-size:17px}
+.shop-buy.is-off{opacity:.55;cursor:not-allowed}
+.shop-cov{grid-column:8/span 5;justify-self:end;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.shop-cov img{height:min(76vh,720px);width:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.shop-sec{padding-block:64px 0}
+.shop-in{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shop-in li{border-top:1px solid var(--line);padding-top:18px}
+.shop-in b{font:500 13px var(--fm);color:var(--acc)}
+.shop-in h3{font:700 22px/1.2 var(--fd);letter-spacing:-.015em;margin:10px 0 8px}
+.shop-in p{color:#c8c7c1;max-width:42ch}
+.shop-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shop-gal figure,.shop-ba figure{margin:0}
+.shop-gal img,.shop-ba img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.shop-gal figcaption,.shop-ba figcaption{font:500 12px/1.35 var(--fm);color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.shop-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin-top:40px}
+.shop-faq{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.shop-faq div{border-top:1px solid var(--line);padding-block:18px}
+.shop-faq dt{font:700 19px/1.3 var(--fd)}
+.shop-faq dd{margin:8px 0 0;color:#c8c7c1;max-width:52ch}
+.shop-band{margin-top:80px}
+.shop-band .acts{margin-top:24px}
+@media(max-width:900px){.shop-txt,.shop-cov{grid-column:1/-1}.shop-cov{justify-self:start}.shop-cov img{height:auto;width:100%;max-width:420px}.shop-in,.shop-faq{grid-template-columns:1fr}.shop-gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shop-band .btn-p{background:#141414;border-color:#141414;color:var(--acc)}.shop-band .btn-p.is-off{opacity:.8}
+.shop-promo{margin-top:16px;font-size:16px;color:#c8c7c1}.shop-promo b{color:var(--acc)}.shop-band .shop-promo{color:#141414}
