@@ -1,5 +1,6 @@
 # Publishes issues whose publish_at time has come (content/*.md → build → docs/ → GitHub Pages).
 # Times are UTC. 10.12 11:00 UTC = 12:00 Belgrade: Paparazzi shop page goes live (+ backups); 16.12 11:00 UTC: launch price ends.
+# 12.12: 13:00 UTC = 14:00 Belgrade (guide «Открытки, которые оживают» goes out an hour before its carousel at 15:00), 13:20 and 13:40 UTC = backups.
 # 13.12: 16:00 UTC = 17:00 Belgrade (guide «100 кодов» goes out an hour before its reel at 18:00), 16:20 UTC = backup.
 name: scheduled-publish
 on:
@@ -9,6 +10,9 @@ on:
     - cron: "30 11 10 12 *"
     - cron: "0 11 16 12 *"
     - cron: "20 11 16 12 *"
+    - cron: "0 13 12 12 *"
+    - cron: "20 13 12 12 *"
+    - cron: "40 13 12 12 *"
     - cron: "0 16 13 12 *"
     - cron: "20 16 13 12 *"
   workflow_dispatch:
