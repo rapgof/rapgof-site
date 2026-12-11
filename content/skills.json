@@ -1,238 +1,297 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-11",
  "skills": [
   {
    "name": "reverse-engineer-anything",
    "repo": "morluto/rea",
    "url": "https://github.com/morluto/rea",
-   "stars": 489389,
+   "stars": 496440,
    "desc": "Разбирает, как устроено любое приложение или сайт: от поведения интерфейса до кода внутри."
   },
   {
    "name": "ponytail",
    "repo": "DietrichGebert/ponytail",
    "url": "https://github.com/DietrichGebert/ponytail",
-   "stars": 204767,
+   "stars": 209057,
    "desc": "Учит агента писать меньше кода: выбирает самое простое решение вместо лишнего."
+  },
+  {
+   "name": "anthropic-skills",
+   "repo": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills",
+   "stars": 207022,
+   "desc": "Официальные скиллы Anthropic: документы Word, Excel, PowerPoint и PDF, дизайн, создание своих скиллов.",
+   "added": "2026-12-11"
   },
   {
    "name": "ui-ux-pro-max",
    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-   "stars": 158683,
+   "stars": 162489,
    "desc": "База дизайн-решений для сайтов и приложений: стили, палитры, шрифты, сетки."
+  },
+  {
+   "name": "tasteskill",
+   "repo": "Leonxlnx/taste-skill",
+   "url": "https://github.com/Leonxlnx/taste-skill",
+   "stars": 128240,
+   "desc": "Учит агента вкусу: сайты с нормальной вёрсткой, фото и шрифтами вместо шаблонных.",
+   "added": "2026-12-11"
   },
   {
    "name": "impeccable",
    "repo": "pbakaus/impeccable",
    "url": "https://github.com/pbakaus/impeccable",
-   "stars": 121969,
+   "stars": 125328,
    "desc": "Дизайн-словарь для агента: полирует интерфейс, делает аудит и ловит шаблонный «ИИ-вид»."
   },
   {
    "name": "scrapling",
    "repo": "D4Vinci/Scrapling",
    "url": "https://github.com/D4Vinci/Scrapling",
-   "stars": 107991,
+   "stars": 109030,
    "desc": "Собирает данные с сайтов: от одной страницы до обхода целого сайта."
   },
   {
    "name": "hyperframes",
    "repo": "heygen-com/hyperframes",
    "url": "https://github.com/heygen-com/hyperframes",
-   "stars": 95780,
+   "stars": 98650,
    "desc": "Видео из HTML: Claude пишет сцену кодом и рендерит MP4. На нём сделана карта как у Vox."
   },
   {
    "name": "last30days",
    "repo": "mvanhorn/last30days-skill",
    "url": "https://github.com/mvanhorn/last30days-skill",
-   "stars": 80605,
+   "stars": 83468,
    "desc": "Ресёрч темы за последние 30 дней: Reddit, X, YouTube, TikTok и ещё 15 источников."
   },
   {
    "name": "diagram-design",
    "repo": "cathrynlavery/diagram-design",
    "url": "https://github.com/cathrynlavery/diagram-design",
-   "stars": 79099,
+   "stars": 81495,
    "desc": "Аккуратные схемы и диаграммы в HTML и SVG, 54 типа."
   },
   {
    "name": "humanizer",
    "repo": "blader/humanizer",
    "url": "https://github.com/blader/humanizer",
-   "stars": 76997,
+   "stars": 79478,
    "desc": "Убирает из текста признаки, по которым видно, что его писала нейросеть."
   },
   {
    "name": "hallmark",
    "repo": "Nutlope/hallmark",
    "url": "https://github.com/Nutlope/hallmark",
-   "stars": 66810,
+   "stars": 69447,
    "desc": "Дизайн-скилл против шаблонного вида сайтов, которые сделал ИИ."
+  },
+  {
+   "name": "animation-vocabulary",
+   "repo": "emilkowalski/skills",
+   "url": "https://github.com/emilkowalski/skills",
+   "stars": 64680,
+   "desc": "Скиллы Эмиля Ковальски по анимации. Этот подсказывает точное название эффекта по описанию словами.",
+   "added": "2026-12-11"
   },
   {
    "name": "find-skills",
    "repo": "vercel-labs/skills",
    "url": "https://github.com/vercel-labs/skills",
-   "stars": 42339,
+   "stars": 43223,
    "desc": "Ищет и ставит скиллы под твою задачу."
+  },
+  {
+   "name": "web-design-guidelines",
+   "repo": "vercel-labs/agent-skills",
+   "url": "https://github.com/vercel-labs/agent-skills",
+   "stars": 35814,
+   "desc": "Проверяет интерфейс по гайдлайнам Vercel: доступность, формы, анимации."
   },
   {
    "name": "lemo-opuscar",
    "repo": "lemomo-ai/lemo-opuscar",
    "url": "https://github.com/lemomo-ai/lemo-opuscar",
-   "stars": 25403,
+   "stars": 28322,
    "desc": "99 стилей роликов, сделанных кодом, без видеонейросетей. Можно добавить свой стиль."
   },
   {
    "name": "gsap-skills",
    "repo": "greensock/gsap-skills",
    "url": "https://github.com/greensock/gsap-skills",
-   "stars": 19538,
+   "stars": 19819,
    "desc": "Официальные скиллы GSAP: правильные анимации на сайтах и в роликах."
   },
   {
    "name": "openmotion",
    "repo": "nexu-io/openmotion",
    "url": "https://github.com/nexu-io/openmotion",
-   "stars": 18723,
+   "stars": 19619,
    "desc": "Студия моушн-графики: из ролика-референса делает редактируемое видео под твой бренд."
+  },
+  {
+   "name": "animation-on-scroll",
+   "repo": "MengTo/Skills",
+   "url": "https://github.com/MengTo/Skills",
+   "stars": 10158,
+   "desc": "Анимации при прокрутке сайта. В наборе почти 300 скиллов для дизайнеров."
   },
   {
    "name": "remotion",
    "repo": "remotion-dev/skills",
    "url": "https://github.com/remotion-dev/skills",
-   "stars": 8755,
+   "stars": 9153,
    "desc": "Официальные скиллы Remotion: видео на React, рендер, субтитры."
   },
   {
    "name": "huashu-art-motion",
    "repo": "alchaincyf/huashu-art-motion",
    "url": "https://github.com/alchaincyf/huashu-art-motion",
-   "stars": 8231,
+   "stars": 8581,
    "desc": "Анимированные объяснялки в 35 художественных стилях."
   },
   {
    "name": "earshot · real-sound",
    "repo": "Leonxlnx/earshot",
    "url": "https://github.com/Leonxlnx/earshot",
-   "stars": 6442,
+   "stars": 6912,
    "desc": "Звуки по описанию словами и «уши» для проверки звука в ролике. Real-sound собирает саундтрек из настоящих записей."
   },
   {
    "name": "text-to-lottie",
    "repo": "diffusionstudio/lottie",
    "url": "https://github.com/diffusionstudio/lottie",
-   "stars": 5870,
+   "stars": 5897,
    "desc": "Lottie-анимации по текстовому запросу."
   },
   {
    "name": "onetake",
    "repo": "feitangyuan/onetake",
    "url": "https://github.com/feitangyuan/onetake",
-   "stars": 4824,
+   "stars": 5138,
    "desc": "Промо-ролики одним планом: каждая сцена вырастает из прошлой, без склеек «как слайды»."
   },
   {
    "name": "threejs-skills",
    "repo": "CloudAI-X/threejs-skills",
    "url": "https://github.com/CloudAI-X/threejs-skills",
-   "stars": 4820,
+   "stars": 5131,
    "desc": "3D в браузере на three.js: сцены, свет, материалы, анимация."
-  },
-  {
-   "name": "designer-skills",
-   "repo": "Owl-Listener/designer-skills",
-   "url": "https://github.com/Owl-Listener/designer-skills",
-   "stars": 3599,
-   "desc": "Набор дизайнерских скиллов: от исследования до интерфейсов и анимации."
-  },
-  {
-   "name": "bang-motion",
-   "repo": "bangtutorial/bang-motion",
-   "url": "https://github.com/bangtutorial/bang-motion",
-   "stars": 3492,
-   "desc": "Моушн-графика в браузере: заставки, промо, кинетическая типографика, объяснялки."
-  },
-  {
-   "name": "vox-director",
-   "repo": "Alisa0808/vox-director",
-   "url": "https://github.com/Alisa0808/vox-director",
-   "stars": 3409,
-   "desc": "Объяснялка в стиле бумажного коллажа Vox из одной темы. Нужен платный ключ Atlas Cloud."
   },
   {
    "name": "awesome-claude-video-skills",
    "repo": "zhuyansen/awesome-claude-video-skills",
    "url": "https://github.com/zhuyansen/awesome-claude-video-skills",
-   "stars": 3372,
+   "stars": 3731,
    "desc": "Каталог видео-скиллов для Claude с проверкой безопасности каждого."
+  },
+  {
+   "name": "bang-motion",
+   "repo": "bangtutorial/bang-motion",
+   "url": "https://github.com/bangtutorial/bang-motion",
+   "stars": 3702,
+   "desc": "Моушн-графика в браузере: заставки, промо, кинетическая типографика, объяснялки."
+  },
+  {
+   "name": "designer-skills",
+   "repo": "Owl-Listener/designer-skills",
+   "url": "https://github.com/Owl-Listener/designer-skills",
+   "stars": 3677,
+   "desc": "Набор дизайнерских скиллов: от исследования до интерфейсов и анимации."
   },
   {
    "name": "unslop-anything",
    "repo": "erkamyaman/unslop-anything",
    "url": "https://github.com/erkamyaman/unslop-anything",
-   "stars": 3096,
+   "stars": 3553,
    "desc": "Находит в сайте или приложении «ИИ-дизайн» по 33 правилам и исправляет его.",
    "added": "2026-12-06"
+  },
+  {
+   "name": "vox-director",
+   "repo": "Alisa0808/vox-director",
+   "url": "https://github.com/Alisa0808/vox-director",
+   "stars": 3541,
+   "desc": "Объяснялка в стиле бумажного коллажа Vox из одной темы. Нужен платный ключ Atlas Cloud."
   },
   {
    "name": "motion-skills",
    "repo": "iart-ai/motion-skills",
    "url": "https://github.com/iart-ai/motion-skills",
-   "stars": 2638,
+   "stars": 2937,
    "desc": "56 скиллов моушн-дизайна: типографика, инфографика, рилсы, WebGL, Manim."
   },
   {
    "name": "motionmaxxing",
    "repo": "Tejashmakwana/motionmaxxing",
    "url": "https://github.com/Tejashmakwana/motionmaxxing",
-   "stars": 1986,
+   "stars": 2112,
    "desc": "Превращает шаблонные ИИ-ролики в работу уровня моушн-дизайнера."
-  },
-  {
-   "name": "video-effects",
-   "repo": "Vibha-Ramprakash/claude-video-effects",
-   "url": "https://github.com/Vibha-Ramprakash/claude-video-effects",
-   "stars": 1344,
-   "desc": "56 эффектов для видео с говорящей головой: трекинг лица, слои за головой."
   },
   {
    "name": "mimvox",
    "repo": "tarpetos/mimvox",
    "url": "https://github.com/tarpetos/mimvox",
-   "stars": 876,
+   "stars": 1991,
    "desc": "Локальная озвучка на 67 языках: клон голоса по 15 секундам, дубляж видео, аудиокниги. Подключается к Claude через MCP.",
    "added": "2026-12-06"
+  },
+  {
+   "name": "video-effects",
+   "repo": "Vibha-Ramprakash/claude-video-effects",
+   "url": "https://github.com/Vibha-Ramprakash/claude-video-effects",
+   "stars": 1482,
+   "desc": "56 эффектов для видео с говорящей головой: трекинг лица, слои за головой."
   },
   {
    "name": "animation-principles",
    "repo": "dylantarre/animation-principles",
    "url": "https://github.com/dylantarre/animation-principles",
-   "stars": 756,
+   "stars": 776,
    "desc": "12 принципов анимации Disney для агента."
   },
   {
    "name": "openverse-sfx",
    "repo": "Varnan-Tech/opendirectory",
    "url": "https://github.com/Varnan-Tech/opendirectory",
-   "stars": 722,
+   "stars": 724,
    "desc": "Ищет бесплатные звуки CC0 и CC-BY, подгоняет под бит и пишет титры."
   },
   {
    "name": "claude-drawing",
    "repo": "cloveric/claude-drawing-skill",
    "url": "https://github.com/cloveric/claude-drawing-skill",
-   "stars": 554,
+   "stars": 643,
    "desc": "Иллюстрации кодом в 83 стилях, без нейросетей для картинок."
   },
   {
    "name": "taste",
    "repo": "senlindesign/taste-skill",
    "url": "https://github.com/senlindesign/taste-skill",
-   "stars": 544,
+   "stars": 572,
    "desc": "Разбирает дизайн любого сайта на цвета, шрифты и решения."
+  },
+  {
+   "name": "beat-sync-editing",
+   "repo": "iart-ai/motion-design-skills",
+   "url": "https://github.com/iart-ai/motion-design-skills",
+   "stars": 316,
+   "desc": "Монтаж под бит: темп, склейки, переходы, ускорения."
+  },
+  {
+   "name": "kinetic-typography",
+   "repo": "iart-ai/kinetic-typography-skills",
+   "url": "https://github.com/iart-ai/kinetic-typography-skills",
+   "stars": 54,
+   "desc": "Анимированный текст: заголовки, титры, появление по словам и буквам."
+  },
+  {
+   "name": "short-form-video · caption-animation",
+   "repo": "iart-ai/tiktok-video-skills",
+   "url": "https://github.com/iart-ai/tiktok-video-skills",
+   "stars": 50,
+   "desc": "Короткие вертикальные ролики: хук, удержание и субтитры по словам."
   }
  ]
 }
