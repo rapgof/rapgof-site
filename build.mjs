@@ -18,7 +18,7 @@ const TG = "https://t.me/rapgof";
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = (n) => String(n).padStart(2, "0");
 const ruDate = (d) => (d ? d.split("-").reverse().join(".") : "");
-const TYPE = { guide: "Гайд", prompt: "Промпт", tut: "Туториал", pack: "Пак", skill: "Скилл", workflow: "Воркфлоу", review: "Обзор" };
+const TYPE = { guide: "Гайд", prompt: "Промпт", tut: "Туториал", pack: "Пак", skill: "Скилл", workflow: "Воркфлоу", review: "Обзор", work: "Портфолио" };
 const TABS = { guide: "Гайды", prompt: "Промпты", tut: "Туториалы", pack: "Паки", workflow: "Воркфлоу", review: "Обзоры", skill: "Claude Skills" };
 const SK = JSON.parse(fs.readFileSync(path.join(ROOT, "content/skills.json"), "utf8"));
 const SKILLS = SK.skills;
@@ -174,6 +174,7 @@ const skRow = (k, i) => `<a class="sk" id="${skId(k)}" href="${esc(k.url)}" targ
 const tags = [...new Set(items.flatMap(allTags))];
 // «Последнее добавленное»: issues by date + skills that carry "added"; same day: skills first, lower in skills.json = added later
 const recent = [...SKILLS.map((k, i) => k.added && { date: k.added, type: "skill", title: k.name, href: `/?t=skill#${skId(k)}`, sk: skId(k), ext: true, seq: i }).filter(Boolean),
+  ...PF.map((w, i) => w.added && { date: w.added, type: "work", title: w.recent || `${w.client}: ${w.title}`, href: `/portfolio/#${w.slug}`, ext: false, seq: 1000 - i }).filter(Boolean),
   ...items.map((x) => ({ date: x.date || "", type: x.type, title: x.title, href: url(x), ext: false, seq: -x.n }))]
   .sort((a, b) => b.date.localeCompare(a.date) || (b.ext - a.ext) || (b.seq - a.seq)).slice(0, 3);
 const guides = items.filter((x) => x.type === "guide");
