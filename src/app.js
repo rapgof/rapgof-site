@@ -77,6 +77,20 @@
   if (t0 && segs.some((b) => b.dataset.t === t0)) st.type = t0;
   if (g0 && tags.some((b) => b.dataset.g === g0)) st.tag = g0;
   apply();
+  // «Последнее добавленное» → skill: open the Claude Skills tab and show that row
+  const goSkill = (id, smooth) => {
+    const el = document.getElementById(id);
+    if (!el || !el.classList.contains("sk")) return false;
+    Object.assign(st, { type: "skill", tag: null, q: "" }); q.value = ""; apply();
+    el.scrollIntoView({ block: "center", behavior: smooth && !reduce ? "smooth" : "auto" });
+    el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit");
+    return true;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-sk]");
+    if (a && goSkill(a.dataset.sk, true)) { e.preventDefault(); history.replaceState(null, "", "/?t=skill#" + a.dataset.sk); }
+  });
+  if (location.hash.startsWith("#sk-")) requestAnimationFrame(() => goSkill(location.hash.slice(1), false));
 })();
 
 // portfolio loops on the home page: load and play only while visible.
@@ -127,4 +141,16 @@
   }
   // iOS Low Power Mode blocks autoplay: the first touch starts the visible loops
   addEventListener("touchend", () => vids.forEach((v) => { const r = v.getBoundingClientRect(); if (r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) play(v); }), { once: true, passive: true });
+})();
+
+// home: shop strip photo rail, arrows move one photo; swipe works natively
+(() => {
+  document.querySelectorAll(".ps-rail").forEach((rail) => {
+    const t = rail.querySelector(".ps-track"), prev = rail.querySelector(".ps-prev"), next = rail.querySelector(".ps-next");
+    const step = () => (t.firstElementChild?.getBoundingClientRect().width || 200) + 8;
+    const sync = () => { prev.disabled = t.scrollLeft < 4; next.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; };
+    prev.addEventListener("click", () => t.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => t.scrollBy({ left: step(), behavior: "smooth" }));
+    t.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+  });
 })();

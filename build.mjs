@@ -169,10 +169,11 @@ const count = (t) => items.filter((x) => x.type === t).length;
 const tabs = Object.keys(TABS).filter((t) => count(t) || ALWAYS.includes(t));
 const tabCount = (t) => (t === "skill" ? SKILLS.length : count(t));
 const stars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(".", ",").replace(/,0$/, "")} тыс.` : String(n));
-const skRow = (k, i) => `<a class="sk" href="${esc(k.url)}" target="_blank" rel="noopener" data-text="${esc((k.name + " " + k.repo + " " + k.desc).toLowerCase())}"><span class="no">${pad(i + 1)}</span><span class="sk-n"><b>${esc(k.name)}</b><small>${esc(k.repo)}</small></span><span class="sk-d">${esc(k.desc)}</span><span class="sk-s" title="${k.stars} звёзд на GitHub">★ ${stars(k.stars)}</span><span class="go">${ICO.ne}</span></a>`;
+const skId = (k) => "sk-" + k.repo.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const skRow = (k, i) => `<a class="sk" id="${skId(k)}" href="${esc(k.url)}" target="_blank" rel="noopener" data-text="${esc((k.name + " " + k.repo + " " + k.desc).toLowerCase())}"><span class="no">${pad(i + 1)}</span><span class="sk-n"><b>${esc(k.name)}</b><small>${esc(k.repo)}</small></span><span class="sk-d">${esc(k.desc)}</span><span class="sk-s" title="${k.stars} звёзд на GitHub">★ ${stars(k.stars)}</span><span class="go">${ICO.ne}</span></a>`;
 const tags = [...new Set(items.flatMap(allTags))];
 // «Последнее добавленное»: issues by date + skills that carry "added"; same day: skills first, lower in skills.json = added later
-const recent = [...SKILLS.map((k, i) => k.added && { date: k.added, type: "skill", title: k.name, href: k.url, ext: true, seq: i }).filter(Boolean),
+const recent = [...SKILLS.map((k, i) => k.added && { date: k.added, type: "skill", title: k.name, href: `/?t=skill#${skId(k)}`, sk: skId(k), ext: true, seq: i }).filter(Boolean),
   ...items.map((x) => ({ date: x.date || "", type: x.type, title: x.title, href: url(x), ext: false, seq: -x.n }))]
   .sort((a, b) => b.date.localeCompare(a.date) || (b.ext - a.ext) || (b.seq - a.seq)).slice(0, 3);
 const guides = items.filter((x) => x.type === "guide");
@@ -180,18 +181,19 @@ const feat = items.find((x) => x.feature) || [...guides].sort((a, b) => b.body.l
 const pdfs = items.filter((x) => x.pdf).length;
 const stats = [["Материалов", pad(items.length)], pdfs ? ["PDF-гайдов", pad(pdfs)] : ["Гайдов", pad(guides.length)], ["Цена", "БЕСПЛАТНО"], ["Регистрация", "не нужна"]];
 const home = `
-${SHOP_LIVE.map((P) => { const promo = P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now(); return `
- <section class="promo" aria-labelledby="promo-h"><div class="wrap promo-in" data-enter>
-  <div class="promo-txt"><p class="lab"><span class="chip">Новое</span> Скилл + гайд · ${YEAR}</p><h2 id="promo-h">${esc(P.title)}</h2><p class="lead">${esc(P.lead)}</p>
-   <div class="acts"><a class="btn btn-p promo-buy" href="/${esc(P.slug)}/"><span>Смотреть пакет · ${esc(promo ? P.launch_price : P.price)}</span>${ICO.ar}</a></div>
-   ${promo ? `<p class="promo-note lab">Цена запуска до ${esc(new Date(P.launch_until).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }))}, потом ${esc(P.price)}</p>` : ""}</div>
-  <a class="promo-wall" href="/${esc(P.slug)}/" aria-hidden="true" tabindex="-1">${(P.promo_wall || P.gallery.slice(0, 6).map(([n]) => n)).map((n) => `<img src="/${esc(P.slug)}/${esc(n)}" alt="" decoding="async">`).join("")}</a>
- </div></section>`; }).join("")}
  <section class="hero"><div class="wrap" style="display:flex;flex-direction:column;flex:1" data-enter>
   <div class="hero-row lab"><span>(01) Гайды · промпты · туториалы</span><span>Из рилсов @rapgoff</span></div>
   <h1>Гайды и промпты <span>по нейросетям</span></h1>
+  ${SHOP_LIVE.map((P) => { const promo = P.launch_price && P.launch_until && Date.parse(P.launch_until) > Date.now(); const pics = P.home_strip || P.promo_wall || P.gallery.slice(0, 10).map(([n]) => n); return `
+  <div class="ps" aria-label="${esc(P.title)}">
+   <div class="ps-txt"><p class="lab"><span class="chip">Новое</span> Скилл + гайд</p><p class="ps-h">${esc(P.title)}</p><p class="ps-p">${esc(P.strip_lead || P.lead)}</p>
+    <a class="btn btn-p ps-buy" href="/${esc(P.slug)}/"><span>Смотреть пакет · ${esc(promo ? P.launch_price : P.price)}</span>${ICO.ar}</a>
+    ${promo ? `<p class="ps-note lab">Цена запуска до ${esc(new Date(P.launch_until).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }))}</p>` : ""}</div>
+   <div class="ps-rail"><div class="ps-track">${pics.map((n) => `<a href="/${esc(P.slug)}/" tabindex="-1" aria-hidden="true"><img src="/${esc(P.slug)}/${esc(n)}" alt="" loading="lazy" decoding="async"></a>`).join("")}</div>
+    <button class="ps-nav ps-prev" type="button" aria-label="Предыдущие фото" disabled>${ICO.ar}</button><button class="ps-nav ps-next" type="button" aria-label="Следующие фото">${ICO.ar}</button></div>
+  </div>`; }).join("")}
   <div class="hero-b gz">
-   <div style="grid-column:1/span 5"><p class="lead">Всё из рилсов полностью: промпты целиком, шаги, ссылки и цены. ${pdfs ? "Читай на сайте или скачивай PDF." : "Всё бесплатно и без регистрации."}</p><div class="recent"><p class="lab">Последнее добавленное</p><ul>${recent.map((r) => `<li><a href="${esc(r.href)}"${r.ext ? ' target="_blank" rel="noopener"' : ""}><span class="chip chip-${r.type}">${TYPE[r.type]}</span><b>${esc(r.title)}</b><span class="go">${r.ext ? ICO.ne : ICO.ar}</span></a></li>`).join("")}</ul></div></div>
+   <div style="grid-column:1/span 5"><p class="lead">Всё из рилсов полностью: промпты целиком, шаги, ссылки и цены. ${pdfs ? "Читай на сайте или скачивай PDF." : "Всё бесплатно и без регистрации."}</p><div class="recent"><p class="lab">Последнее добавленное</p><ul>${recent.map((r) => `<li><a href="${esc(r.href)}"${r.ext ? ` data-sk="${esc(r.sk)}"` : ""}><span class="chip chip-${r.type}">${TYPE[r.type]}</span><b>${esc(r.title)}</b><span class="go">${ICO.ar}</span></a></li>`).join("")}</ul></div></div>
    <dl class="stats">${stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
    <img class="buddy" src="/img/point.webp" alt="Лаймовый робот rapgoff показывает налево" width="387" height="420">
   </div>

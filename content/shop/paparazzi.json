@@ -1,5 +1,5 @@
 {
-  "_note": "Product page /paparazzi/. Goes live at launch_at (or when live:true): indexable, linked from the home page, buy button on. Before that: noindex, unlinked, «Оплата скоро». launch_price shows until launch_until; change the lava.top price to 2 990 at the same moment. The scheduled workflow rebuilds at both times (cron in UTC).",
+  "_note": "Product page /paparazzi/. Goes live at launch_at (or when live:true): indexable, linked from the home page, buy button on. Before that: noindex, unlinked, «Оплата скоро». launch_price shows until launch_until; change the lava.top price to 2 990 at the same moment. The scheduled workflow rebuilds at both times (cron in UTC). Home page: a strip under the headline (strip_lead, home_strip = up to 10 photos, 3 visible, arrows).",
   "live": false,
   "slug": "paparazzi",
   "price": "2 990 ₽",
@@ -114,5 +114,18 @@
     "w-tesla-street.jpg",
     "w-kanye.jpg",
     "w-volga.jpg"
-  ]
+  ],
+  "home_strip": [
+    "w-gagarin.jpg",
+    "w-booklet.jpg",
+    "w-snoop.jpg",
+    "w-tesla-street.jpg",
+    "w-kanye.jpg",
+    "w-volga.jpg",
+    "t02.jpg",
+    "k03.jpg",
+    "g12.jpg",
+    "dost.jpg"
+  ],
+  "strip_lead": "Кадры как настоящая съёмка папарацци: метод, формулы промптов и скилл для Claude, который пишет их за тебя."
 }
