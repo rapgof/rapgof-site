@@ -25,7 +25,9 @@ const SKILLS = SK.skills;
 const ALWAYS = ["skill"]; // tabs shown even while empty
 // portfolio: content/portfolio/works.json + media (name.mp4, name-loop.mp4, name.jpg) → /portfolio/
 const PFJ = JSON.parse(fs.readFileSync(path.join(ROOT, "content/portfolio/works.json"), "utf8"));
-const PF = PFJ.works;
+// horizontal works first, then vertical; inside each group the order of works.json
+const isWide = (w) => { const [x, y] = w.ratio.split("/").map(Number); return x > y; };
+const PF = [...PFJ.works.filter(isWide), ...PFJ.works.filter((w) => !isWide(w))];
 // shop pages: live at launch_at (or live:true)
 const SHOP = fs.readdirSync(path.join(ROOT, "content/shop")).filter((x) => x.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, "content/shop", f), "utf8")))
   .map((P) => ({ ...P, live: P.live || (P.launch_at ? Date.parse(P.launch_at) <= Date.now() : false) }));
