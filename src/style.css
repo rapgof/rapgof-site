@@ -488,22 +488,24 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 .ps-txt .lab{display:flex;align-items:center;gap:10px}
 .ps-h{font:800 clamp(26px,2.4vw,38px)/1.05 var(--fd);letter-spacing:-.025em;margin:14px 0 10px;text-wrap:balance}
 .ps-p{color:#c8c7c1;font-size:15px;line-height:1.5;max-width:46ch;margin:0 0 18px}
-.ps-buy{min-width:0}
+.ps-buy{min-width:0;min-height:42px;padding:0 18px;font-size:14px;gap:8px}.ps-buy svg{width:15px;height:15px}
+.ps .chip{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .ps-note{margin-top:10px}
-.ps-rail{grid-column:7/-1;position:relative;min-width:0}
+.ps-rail{grid-column:7/-1;position:relative;min-width:0;padding-inline:34px}
 .ps-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .ps-track::-webkit-scrollbar{display:none}
 .ps-track a{scroll-snap-align:start;display:block;overflow:hidden;border-radius:6px;border:1px solid var(--line)}
-.ps-track img{display:block;width:100%;aspect-ratio:1/1;object-position:50% 30%;object-fit:cover;transition:transform 420ms cubic-bezier(.22,1,.36,1)}
+.ps-track img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 420ms cubic-bezier(.22,1,.36,1)}
 @media(hover:hover) and (pointer:fine){.ps-track a:hover img{transform:scale(1.03)}}
-.ps-nav{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;border-radius:50%;border:0;background:var(--acc);color:#111;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:opacity 160ms,transform 160ms}
-.ps-nav svg{width:18px;height:18px}
-.ps-prev{left:10px}.ps-prev svg{transform:rotate(180deg)}
-.ps-next{right:10px}
-.ps-nav:disabled{opacity:0;pointer-events:none}
-.ps-nav:active{transform:scale(.94)}
-@media(max-width:900px){.ps{grid-template-columns:minmax(0,1fr);padding:16px}.ps-txt,.ps-rail{grid-column:1/-1}.ps-buy{width:100%}}
-@media(max-width:420px){.ps-buy{padding:0 14px;font-size:15px}.ps-nav{width:36px;height:36px;margin-top:-18px}}
+.ps-nav{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;border:0;background:none;color:var(--acc);cursor:pointer;transition:opacity 160ms,transform 160ms}
+.ps-nav svg{width:26px;height:26px;stroke-width:2.4}
+.ps-prev{left:-6px}.ps-prev svg{transform:rotate(180deg)}
+.ps-next{right:-6px}
+.ps-nav:disabled{opacity:.22;pointer-events:none}
+.ps-nav:active{transform:scale(.9)}
+@media(hover:hover) and (pointer:fine){.ps-nav:hover{transform:scale(1.12)}}
+@media(max-width:900px){.ps{grid-template-columns:minmax(0,1fr);padding:16px}.ps-txt,.ps-rail{grid-column:1/-1}}
+@media(max-width:420px){.ps-buy{padding:0 14px}}
 /* skill row reached from «Последнее добавленное» */
 .sk.hit{animation:skhit 2.4s ease-out}
 @keyframes skhit{0%,35%{background:rgba(198,255,52,.16);box-shadow:inset 3px 0 0 var(--acc)}100%{background:transparent;box-shadow:inset 3px 0 0 transparent}}
