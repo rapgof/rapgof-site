@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Oswald:wght@600;700&display=swap");
 /* Small text: OpenMono (Laterrr font); headings stay Inter Tight (--fd). */
 @font-face{font-family:"OpenMono";src:url(/fonts/OpenMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"OpenMono";src:url(/fonts/OpenMono-Medium.woff2) format("woff2");font-weight:500 900;font-display:swap}
@@ -513,3 +514,41 @@ body.page .bg::after{background:rgba(25,25,27,.9)}
 
 /* «Последнее добавленное»: portfolio work */
 .chip-work{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* ===== brand v6 «Clean» (16.12.2026, вариант владельца). Фон с плавающими блобами (.bg video) остаётся как был.
+   Заголовки — Oswald 700 КАПСОМ, line-height 1.2 (ниже «Й/Ё» налезают на строку выше). Названия и кнопки — Inter 600.
+   Тексты и мета — OpenMono, как было. Текст белый 100/72/45 %. Плоские карточки 3,5 % + обводка 1px, скругления крупнее.
+   Лайм: ключевое слово заголовка — лаймовым текстом; заливка только у главной кнопки экрана (.btn-p); плашки типов — контуром. ===== */
+:root{--ink:#FFFFFF;--mu:rgba(255,255,255,.45);--line:rgba(255,255,255,.12);--panel:rgba(255,255,255,.035);--r:12px;
+  --fd:"Oswald",system-ui,sans-serif;--fi:"Inter",system-ui,sans-serif;--v6-body:rgba(255,255,255,.72);--v6-on:rgba(255,255,255,.55);--ls:0}
+.hero h1,.sec-h h2,.feat-txt h2,.band h2,.mh h1,.shop-txt h1,.pf-head h1,.ps-h,.pf-txt h2,.md h2,.need h2,.toc h2,.more h2,.m-end h2,.err h1,.promo-txt h2{font-family:var(--fd);font-weight:700;text-transform:uppercase;letter-spacing:0;line-height:1.2;word-spacing:normal}
+.hero h1{line-height:1.12}
+.sec-h h2,.band h2,.pf-head h1,.shop-txt h1{line-height:1.1}
+.row .ti,.latest b,.recent b,.pf-cap b,.sk-n b,.step h3,.md h3,.shop-in h3,.feat-toc b,.pf-t{font-family:var(--fi);font-weight:600;letter-spacing:0}
+.row .ti{font-size:clamp(19px,1.8vw,26px);line-height:1.25}
+.btn{font-family:var(--fi);font-weight:600;border-width:1px}
+.lead,.feat-txt>p,.pf-sub,.ps-p,.shop-txt .lead,.promo-txt .lead,.band p,.md p,.md li,.step p,.shop-in p,.pf-txt>p:not(.lab):not(.pf-t){color:var(--v6-body)}
+/* шапка: кнопки — белый контур, «Портфолио» чуть ярче */
+.top-r .pf-btn,.top-r .shop-btn{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;font-family:var(--fi);font-weight:600;text-transform:none;letter-spacing:0}
+.top-r .pf-btn{border-color:var(--v6-on)}
+/* плашки типов: контуром, цвет типа — в тексте и обводке */
+.chip{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1px rgba(198,255,52,.55);font-family:var(--fi);font-weight:600}
+.chip-tut{background:transparent;color:var(--cy);box-shadow:inset 0 0 0 1px rgba(92,225,242,.5)}
+.chip-skill{background:transparent;color:var(--cl);box-shadow:inset 0 0 0 1px rgba(240,147,107,.5)}
+.chip-prompt{background:transparent;color:var(--mu-st);box-shadow:inset 0 0 0 1px rgba(210,163,58,.5)}
+.chip-workflow{background:transparent;color:var(--ro);box-shadow:inset 0 0 0 1px rgba(201,144,152,.5)}
+.chip-pack,.chip-review,.chip-work{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* фильтры индекса: таблетки, выбранный — белый контур */
+.seg{border-radius:999px;font-family:var(--fi);font-weight:600}
+.seg[aria-pressed=true]{background:transparent;color:var(--ink);border-color:var(--v6-on);box-shadow:inset 0 0 0 1px var(--v6-on)}
+.search{background:rgba(255,255,255,.035);border-width:1px}
+/* карточки и обложки */
+.latest,.recent{border-radius:20px;background:rgba(21,21,21,.5)}
+.latest .go{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1px rgba(198,255,52,.55)}
+.latest .cov,.row .th .cov{border-radius:8px}
+.pf-media{border-radius:16px}
+.pf-views{background:rgba(18,18,18,.72);color:var(--acc);border-radius:999px;padding:5px 9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ps{border-radius:20px}
+.ps-track img{border-radius:12px}
+.ps .chip{color:var(--acc)}
+.btn,.btn-s,.search,.top-r .pf-btn,.top-r .shop-btn{border-radius:999px}
