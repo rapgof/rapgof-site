@@ -8,6 +8,7 @@ tool: Meta Muse Video 2
 tags: видео, UGC, реализм, промпты, Muse Video 2
 date: 2026-12-24
 source: reel
+reel: https://www.instagram.com/reel/DhVYdBaiUng/
 cover: muse-video-ugc.jpg
 ---
 
